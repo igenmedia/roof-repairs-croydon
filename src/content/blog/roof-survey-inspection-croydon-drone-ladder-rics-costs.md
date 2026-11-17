@@ -71,7 +71,7 @@ In the loft we check the struts and purlins have not been cut about by a past lo
 
 The big estates around New Addington and the infill closes squeezed in after the war mostly have concrete tile roofs, often at a shallower pitch than the older houses. Concrete tiles are hard to break and tend to look worse than they are. The faults are mainly about how they were fixed and what sits under them.
 
-<img src="/images/blog/grey-profiled-roof-tiles-with-lichen-close-up.webp" alt="Close-up of grey profiled roof tiles spotted with yellow and green lichen" width="900" height="506" loading="lazy" />
+<img src="/images/roof-repairs-croydon-loc-new-addington-postwar-estate-houses-shallow-roofs-w800.webp" alt="Aerial view over rows of postwar semi-detached and terraced houses with low-pitched tiled roofs and long back gardens" width="800" height="500" loading="lazy" />
 
 We check whether the edge tiles were ever nailed or clipped, because on many of these roofs only the perimeter was fixed and sometimes not even that. On a shallow pitch we look at the headlap, the overlap of one tile on the one below, since a short lap lets rain run back under in a driving wind. The mortar on the ridge and verges is often cracked and loose by now, and fixing it is one of the most common follow-on jobs. Surface wear matters less: a concrete tile that has lost its colour coating and grown lichen is usually still doing its job.
 

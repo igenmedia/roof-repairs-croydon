@@ -43,7 +43,7 @@ That second generation of work is what most of the borough is living with now. F
 
 A roof is never still. Tiles expand along the slope when the sun hits them and shrink back overnight, the timber underneath swells and dries with the seasons, and the wall that carries the gable moves slightly with the ground it stands on. Mortar has almost no give in it at all. Everything the roof does, the bedding has to absorb, and it absorbs it by cracking.
 
-<img src="/images/blog/terraced-roofscape-summer-heat-croydon.webp" alt="Dense rows of terraced houses with tiled roofs baking in summer sun" width="700" height="394" loading="lazy" />
+<img src="/images/blog/terraced-roofscape-summer-heat-croydon.webp" alt="Aerial view over rows of tiled roofs and terraced streets on the edge of a British town, with a tower block and playing fields in the middle" width="700" height="394" loading="lazy" />
 
 Croydon gets a harder version of this than most of the country. The borough is part of a built-up corridor running unbroken up to central London, and dense brick and tarmac hold heat overnight rather than shedding it, so the daily swing at roof level is wider and lasts longer into the evening than it would on the coast. A dark concrete tile in direct July sun reaches surface temperatures far above the air temperature around it, and the summer of 2022, when London went past 40 degrees for the first time, put a season's worth of movement through a lot of roofs in a fortnight. Then winter does the other half of the job. Water gets into a hairline crack, freezes, opens it slightly, and thaws. Twenty cycles of that and the hairline is a gap.
 

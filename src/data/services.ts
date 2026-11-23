@@ -39,6 +39,8 @@ export interface ServiceData {
   costText: string;
   faqs: { question: string; answer: string }[];
   related?: { href: string; label: string }[];
+  /** Optional in-text link to the blog guide that goes deepest on this service. */
+  relatedGuide?: { lead: string; href: string; text: string };
 }
 
 const P = "roof-repairs-croydon/site";
@@ -60,6 +62,11 @@ export const services: ServiceData[] = [
       "A leak almost never enters the roof directly above the stain on your ceiling. Water lands on a slate, runs under it, drops onto a rafter and then travels along that rafter until something stops it. On a wide hipped roof in Sanderstead that journey can be four or five metres. So the first job is not to fix anything. It is to work out where the water is actually getting in.",
     insight:
       "Two thirds of the time, the water is getting into the roof somewhere other than directly above the damp patch.",
+    relatedGuide: {
+      lead: "Related guide:",
+      href: "/blog/roof-leak-repair-croydon-tracing-the-source",
+      text: "how to trace a roof leak in Croydon back to its source, and what each fix costs",
+    },
     symptoms: [
       {
         sign: "A stain that only appears when the rain comes from one direction",

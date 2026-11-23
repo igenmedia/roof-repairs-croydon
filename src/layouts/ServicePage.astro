@@ -151,6 +151,12 @@ const serviceSchema = {
         </div>
       ))}
     </div>
+    {service.relatedGuide && (
+      <p class="mt-8 text-center text-slate/80">
+        {service.relatedGuide.lead}{" "}
+        <a href={service.relatedGuide.href} class="font-semibold text-brand-dark underline underline-offset-2 hover:text-brand">{service.relatedGuide.text}</a>
+      </p>
+    )}
   </section>
 
   <!-- Benefits -->

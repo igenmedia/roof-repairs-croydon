@@ -36,7 +36,7 @@ The practical point is simple. A repair priced from the bedroom ceiling is a gue
 
 The position of the stain tells you which part of the roof to suspect, even if it can't pin the spot. Use this as a starting map, not a verdict.
 
-<img src="/images/blog/old-tiled-roof-with-three-dormers-leak-points.webp" alt="An old, steep clay tile roof with three small tiled dormer windows and a chimney at the top, each dormer a junction where leaks often start" width="680" height="510" loading="lazy" />
+<img src="/images/blog/old-tiled-roof-with-three-dormers-leak-points.webp" alt="Rooftops of brick and rendered houses with plain tiled roofs, chimney stacks and a flat-roofed extension in front" width="680" height="510" loading="lazy" />
 
 | Where the stain is | Usual suspects | Common on |
 |-|-|-|

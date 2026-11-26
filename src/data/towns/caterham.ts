@@ -21,6 +21,12 @@ const page: LocationPageData = {
     publicId: "roof-repairs-croydon/loc/caterham-victorian-villa-slate-roof-valley",
     alt: "Victorian brick lodge with a steep slate roof and decorative chimneys beside a road",
   },
+  guide: {
+    before: "Pricing a job on the Hill or in the Valley? Our ",
+    label: "2026 guide to roofers in Caterham and Warlingham",
+    href: "/blog/roofers-caterham-warlingham-tandridge",
+    after: " sets out repair and re-roof costs, scaffold licences and what Tandridge expects.",
+  },
   featured: [
     {
       name: "Storm Damage Repairs",

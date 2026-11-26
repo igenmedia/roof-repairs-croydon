@@ -134,6 +134,9 @@ const serviceSchema = {
       <h2 class="text-3xl sm:text-4xl font-bold text-ink rule">{data.about.h}</h2>
       <p class="mt-6 text-slate/80">{data.about.p1}</p>
       <p class="mt-4 text-slate/80">{data.about.p2}</p>
+      {data.guide && (
+        <p class="mt-4 text-slate/80">{data.guide.before}<a href={data.guide.href} class="font-semibold text-brand-dark underline hover:text-ink">{data.guide.label}</a>{data.guide.after}</p>
+      )}
     </div>
     <div>
       <img src={img(data.about.publicId, 800)} alt={data.about.alt}

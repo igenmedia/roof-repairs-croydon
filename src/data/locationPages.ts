@@ -36,6 +36,8 @@ export interface LocationPageData {
   heroPublicId: string;
   heroAlt: string;
   about: { h: string; p1: string; p2: string; publicId: string; alt: string };
+  /** Optional link to a related blog post, shown under the About text. */
+  guide?: { before: string; label: string; href: string; after: string };
   /** Exactly three. The services this town's roofs generate most. */
   featured: { name: string; href: string; text: string }[];
   benefitsHeading: string;

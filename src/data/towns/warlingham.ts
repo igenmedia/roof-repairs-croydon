@@ -21,6 +21,12 @@ const page: LocationPageData = {
     publicId: "roof-repairs-croydon/loc/warlingham-village-cottage-tile-hung-walls",
     alt: "Brick cottage with a steep tiled roof and tall chimney in a cottage garden",
   },
+  guide: {
+    before: "Related guide: ",
+    label: "what roof repairs and re-roofs cost in Warlingham and Caterham",
+    href: "/blog/roofers-caterham-warlingham-tandridge",
+    after: ", including the extra a big, exposed roof or a sloping plot can add.",
+  },
   featured: [
     {
       name: "Storm Damage Repairs",

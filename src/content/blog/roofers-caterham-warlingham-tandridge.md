@@ -66,7 +66,7 @@ Then there is the slope. Plenty of houses around Church Hill and the roads down 
 
 Warlingham's roofs are generally bigger and more complicated than Caterham's. There is an older core around the Green with cottages, some with tile-hung upper walls, and around that a ring of generous interwar and postwar detached houses along Limpsfield Road and out to Hamsey Green, Chelsham and Farleigh.
 
-<img src="/images/blog/aerial-detached-houses-tiled-roofs-suburban-roads-warlingham-style.webp" alt="Aerial view of detached houses with hipped tiled roofs, gardens and curving suburban roads" width="720" height="480" loading="lazy" />
+<img src="/images/blog/aerial-detached-houses-tiled-roofs-suburban-roads-warlingham-style.webp" alt="Detached stone houses with grey roofs among hedged green fields and hay bales in the English countryside" width="720" height="480" loading="lazy" />
 
 A large detached roof with several hips, two or three valleys and a dormer or two has far more joints than a simple semi. More joints means more places for wind-driven rain to get in, and more time on the roof before anyone finds the fault. Typical problems:
 

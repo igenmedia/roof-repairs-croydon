@@ -20,6 +20,12 @@ const page: LocationPageData = {
     publicId: "roof-repairs-croydon/loc/wallington-interwar-semis-bay-window-roofs",
     alt: "Black and white aerial view of suburban streets and house roofs among trees",
   },
+  guide: {
+    before: "Comparing quotes in SM5 or SM6? Our ",
+    label: "2026 guide to roofers in Wallington, Carshalton and Beddington",
+    href: "/blog/roofers-wallington-carshalton-beddington-sutton",
+    after: " covers repair and re-roof prices by house type and what Sutton Council needs to know first.",
+  },
   featured: [
     {
       name: "Guttering",

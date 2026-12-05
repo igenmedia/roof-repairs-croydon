@@ -22,7 +22,7 @@ const {
   noindex = false,
 } = Astro.props;
 
-const cleanPath = Astro.url.pathname.replace(/\.html$/, "").replace(/\/+$/, "");
+const cleanPath = Astro.url.pathname.replace(/\/index(?:\.html)?$/, "/").replace(/\.html$/, "").replace(/\/+$/, "");
 const canonicalURL = new URL(cleanPath || "/", business.url).toString();
 const ogImageURL = ogImage.startsWith("http")
   ? ogImage

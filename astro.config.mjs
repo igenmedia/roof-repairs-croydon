@@ -8,6 +8,8 @@ export default defineConfig({
   site: 'https://www.roofrepairscroydon.co.uk',
 
   trailingSlash: 'never',
+  // 'file' serves /page directly (directory format 308s /page -> /page/, contradicting the canonical).
+  build: { format: 'file' },
 
   server: { port: Number(process.env.PORT) || 4321 },
 

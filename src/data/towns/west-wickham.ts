@@ -21,6 +21,12 @@ const page: LocationPageData = {
     publicId: "roof-repairs-croydon/loc/west-wickham-interwar-suburban-street-tiled-roofs",
     alt: "Aerial view of interwar suburban streets with rows of tiled roofs and long back gardens",
   },
+  guide: {
+    before: "Got a quote for a BR4 or BR2 roof? Our ",
+    label: "2026 guide to roofers in West Wickham, Hayes and Coney Hall",
+    href: "/blog/roofers-west-wickham-hayes-coney-hall-bromley",
+    after: " breaks down repair and re-roof prices for 1930s semis and when Bromley Council needs asking.",
+  },
   featured: [
     {
       name: "Roof Leak Repairs",

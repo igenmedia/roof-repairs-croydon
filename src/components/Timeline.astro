@@ -1,0 +1,29 @@
+---
+// Process steps as a vertical timeline (DESIGN.md), not a card grid.
+interface Props {
+  kicker?: string;
+  heading: string;
+  intro?: string;
+  steps: { h: string; p: string }[];
+  tone?: "paper" | "white";
+}
+const { kicker = "How it runs", heading, intro, steps, tone = "white" } = Astro.props;
+---
+<section class:list={["band band-ruled", tone === "white" ? "bg-white" : "bg-paper"]}>
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="kicker">{kicker}</p>
+      <h2 class="mt-3 heading-xl">{heading}</h2>
+      {intro && <p class="mt-4 body-copy">{intro}</p>}
+    </div>
+    <ol class="timeline lg:col-span-8">
+      {steps.map((s, i) => (
+        <li class="relative pb-9 pl-10 last:pb-0">
+          <span class="timeline-node" aria-hidden="true">{i + 1}</span>
+          <h3 class="text-lg font-bold text-ink">{s.h}</h3>
+          <p class="mt-1 body-copy">{s.p}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

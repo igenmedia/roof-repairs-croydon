@@ -1,0 +1,28 @@
+---
+// FAQ as a <details> accordion. The visible text matches the FAQPage schema,
+// which each page still builds from the same array.
+interface Props {
+  heading: string;
+  kicker?: string;
+  faqs: { question: string; answer: string }[];
+  openFirst?: boolean;
+}
+const { heading, kicker = "Questions", faqs, openFirst = true } = Astro.props;
+---
+<section class="band band-ruled bg-paper">
+  <div class="wrap grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="kicker">{kicker}</p>
+      <h2 class="mt-3 heading-xl">{heading}</h2>
+    </div>
+    <div class="lg:col-span-8">
+      {faqs.map((f, i) => (
+        <details class="qa" open={openFirst && i === 0}>
+          <summary><h3 class="text-lg font-semibold">{f.question}</h3></summary>
+          <p class="pb-6 body-copy">{f.answer}</p>
+        </details>
+      ))}
+      <slot />
+    </div>
+  </div>
+</section>

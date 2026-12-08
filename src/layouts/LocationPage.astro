@@ -3,15 +3,20 @@ import Layout from "./Layout.astro";
 import { business, img } from "../data/business";
 import { locations } from "../data/locations";
 import { serviceLinks } from "./Layout.astro";
-import ContactForm from "../components/ContactForm.astro";
-import StatsBar from "../components/StatsBar.astro";
+import PageHero from "../components/PageHero.astro";
+import TrackRecord from "../components/TrackRecord.astro";
+import Timeline from "../components/Timeline.astro";
+import FaqList from "../components/FaqList.astro";
+import PairList from "../components/PairList.astro";
+import RoofFile from "../components/RoofFile.astro";
 import RealWork from "../components/RealWork.astro";
 import { getRealWork } from "../data/realWork";
-import Reviews from "../components/Reviews.astro";
-import Guarantee from "../components/Guarantee.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Promise from "../components/Promise.astro";
 import NextPage from "../components/NextPage.astro";
 import type { LocationPageData } from "../data/locationPages";
 import { subPagesFor, subServices, subSlug } from "../data/subPages";
+import { variant, arrange } from "../data/variants";
 
 interface Props { data: LocationPageData }
 const { data } = Astro.props;
@@ -22,6 +27,17 @@ const town = locations.find((l) => l.slug === data.slug)!;
 const heroImg = img(data.heroPublicId, 1200);
 // Service x town sub-pages for this town (/flat-roof-repairs-{town} etc.).
 const townSubs = subPagesFor(data.slug);
+const v = variant(locations.findIndex((l) => l.slug === data.slug));
+const sections = arrange(
+  ["about", "featured", "file", "benefits", "process", "promise", "attractions", "map", "reviews", "cost"] as const,
+  v.order,
+  [
+    [0, 2, 1, 3, 4, 5, 6, 7, 8, 9],
+    [2, 0, 3, 1, 9, 4, 8, 6, 7, 5],
+    [0, 1, 3, 2, 5, 4, 7, 6, 9, 8],
+    [0, 3, 2, 1, 4, 9, 5, 8, 6, 7],
+  ],
+);
 
 // Steps two and five are written per town. The rest describe how the firm
 // works, which does not change with the postcode.
@@ -82,251 +98,186 @@ const serviceSchema = {
   ogImage={heroImg}
   schema={[faqSchema, breadcrumbSchema, serviceSchema]}
 >
-  <!-- Hero -->
-  <section class="relative bg-ink text-white overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-slate via-ink to-ink" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <nav aria-label="Breadcrumb" class="text-xs text-steel-light/60">
-          <a href="/" class="hover:text-brand-light">Home</a>
-          <span class="mx-2 text-steel">/</span>
-          <span class="text-steel-light">Roof Repairs {data.name}</span>
-        </nav>
-        <p class="mt-4 inline-flex items-center rounded-full border border-brand/50 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-light">
-          {data.name} · {town.postcode}
-        </p>
-        <h1 class="mt-4 text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
-          <a href="/" class="text-white hover:text-brand-light transition-colors">Roof Repairs In {data.name}</a>
-        </h1>
-        <h2 class="mt-4 text-xl font-semibold text-brand-light">{data.h2}</h2>
-        <h3 class="mt-3 text-lg font-semibold text-steel-light">{data.h3}</h3>
-        <p class="mt-6 text-lg text-steel-light">{data.intro}</p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href={business.phoneHref} class="inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink">
-            Call {business.phone}
-          </a>
-          <a href="/contact" class="inline-flex items-center rounded-md border border-steel-light/40 px-6 py-3 text-base font-semibold text-white hover:bg-white/10">
-            Book A Free Look
-          </a>
-        </div>
-      </div>
-      <div>
-        <img
-          src={heroImg}
-          alt={data.heroAlt}
-          class="w-full rounded-xl shadow-2xl object-cover aspect-[4/3] ring-1 ring-white/10"
-          width="1200" height="900" fetchpriority="high" loading="eager"
-        />
-      </div>
-    </div>
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 lg:pb-16">
-      <ContactForm page={`Location: ${data.name}`} title={`Free roof survey in ${data.name}`} />
-    </div>
-  </section>
+  <PageHero
+    crumbs={[{ label: `Roof Repairs ${data.name}` }]}
+    kicker={`${data.name} / ${town.postcode}`}
+    h1={`Roof Repairs In ${data.name}`}
+    h2={data.h2}
+    h3={data.h3}
+    intro={data.intro}
+    image={{ src: heroImg, alt: data.heroAlt }}
+    formPage={`Location: ${data.name}`}
+    formTitle={`Free roof survey in ${data.name}`}
+  />
 
   <RealWork {...getRealWork(data.slug)} />
 
-  <StatsBar />
+  <TrackRecord />
 
-  <!-- About the town -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
-    <div>
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink rule">{data.about.h}</h2>
-      <p class="mt-6 text-slate/80">{data.about.p1}</p>
-      <p class="mt-4 text-slate/80">{data.about.p2}</p>
-      {data.guide && (
-        <p class="mt-4 text-slate/80">{data.guide.before}<a href={data.guide.href} class="font-semibold text-brand-dark underline hover:text-ink">{data.guide.label}</a>{data.guide.after}</p>
+  {sections.map((k) => (
+    <>
+      {k === "about" && (
+        <section class="band band-ruled bg-paper">
+          <div class="wrap grid gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <p class="kicker">About {data.name}</p>
+              <h2 class="mt-3 heading-xl">{data.about.h}</h2>
+              <p class="mt-6 body-copy">{data.about.p1}</p>
+              <p class="mt-4 body-copy">{data.about.p2}</p>
+              {data.guide && (
+                <p class="mt-4 body-copy">{data.guide.before}<a href={data.guide.href} class="link-clay">{data.guide.label}</a>{data.guide.after}</p>
+              )}
+            </div>
+            <img src={img(data.about.publicId, 800)} alt={data.about.alt}
+              class="w-full object-cover aspect-[4/5] lg:col-span-5 lg:mt-12" width="800" height="1000" loading="lazy" />
+          </div>
+        </section>
       )}
-    </div>
-    <div>
-      <img src={img(data.about.publicId, 800)} alt={data.about.alt}
-        class="w-full rounded-xl shadow-lg object-cover aspect-[4/3]" width="800" height="600" loading="lazy" />
-    </div>
-  </section>
+      {k === "featured" && (
+        <section class="band band-ruled bg-white">
+          <div class="wrap">
+            <p class="kicker">Most asked for</p>
+            <h2 class="mt-3 heading-xl">Roof repairs {data.name} asks for most</h2>
+            <ol class="mt-8 grid border-t-2 border-ink md:grid-cols-3">
+              {data.featured.map((f, i) => (
+                <li class="border-b border-ink/15 md:border-b-0 md:[&:not(:last-child)]:border-r">
+                  <a href={f.href} class="group flex h-full flex-col p-6">
+                    <span class="text-3xl font-extrabold text-brand">{i + 1}</span>
+                    <h3 class="mt-2 text-lg font-bold text-ink group-hover:text-brand-dark">{f.name}</h3>
+                    <p class="mt-2 flex-1 text-sm leading-relaxed text-slate/80">{f.text}</p>
+                    <span class="mt-4 text-sm font-semibold text-brand-dark">Read more &rarr;<span class="sr-only"> about {f.name.toLowerCase()} in {data.name}</span></span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-6 text-sm text-slate/70">
+              Those three come up most on {data.name} roofs. Everything else in the services menu is
+              covered here as well.
+            </p>
+            {townSubs.length > 0 && (
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                <span class="mr-2 text-sm font-semibold text-ink">More services in {data.name}:</span>
+                {townSubs.map((x) => (
+                  <a href={`/${subSlug(x.service, x.town)}`} class="chip">{subServices.find((y) => y.key === x.service)!.name} {data.name}</a>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+      {k === "file" && <RoofFile town={town} />}
+      {k === "benefits" && (
+        <section class="band band-ruled bg-white">
+          <div class="wrap">
+            <p class="kicker">Local knowledge</p>
+            <h2 class="mt-3 heading-xl max-w-4xl">{data.benefitsHeading}</h2>
+            <p class="mt-4 body-copy max-w-3xl">{data.benefitsIntro}</p>
+            <PairList style={v.style} items={data.benefits} />
+            <figure class="mt-12 bg-ink p-7 text-white">
+              <blockquote class="text-xl font-semibold leading-snug">"{data.insight}"</blockquote>
+              <figcaption class="mt-3 text-sm text-steel-light/70">Based on {data.name} jobs handled by {business.name}</figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
+      {k === "process" && (
+        <Timeline heading={`A roof repair in ${data.name}, step by step`} steps={steps} tone="paper" />
+      )}
+      {k === "promise" && <Promise />}
+      {k === "attractions" && (
+        <section class="band band-ruled bg-white">
+          <div class="wrap">
+            <p class="kicker">Off the roof</p>
+            <h2 class="mt-3 heading-xl">What to do in {data.name}</h2>
+            <p class="mt-4 body-copy max-w-3xl">
+              Nothing to do with roofs. Three places worth an afternoon if you live here or are thinking
+              of moving in.
+            </p>
+            <div class="mt-8 grid gap-8 md:grid-cols-3">
+              {data.attractions.map((a) => (
+                <article class="flex flex-col">
+                  <img src={img(a.publicId, 600)} alt={a.alt} class="w-full object-cover aspect-square" width="600" height="600" loading="lazy" />
+                  <h3 class="mt-4 text-lg font-bold text-ink">{a.name}</h3>
+                  <p class="mt-2 flex-1 text-sm leading-relaxed text-slate/80">{a.text}</p>
+                  <a href={a.mapLink} target="_blank" rel="noopener noreferrer" class="mt-3 text-sm link-clay">
+                    View on Google Maps &rarr;<span class="sr-only"> - {a.name}</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      {k === "map" && (
+        <section class="band band-ruled bg-paper">
+          <div class="wrap grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-4">
+              <p class="kicker">Getting there</p>
+              <h2 class="mt-3 heading-lg">Where {data.name} sits on our patch</h2>
+              <p class="mt-4 body-copy">
+                From our base on {business.address.street}, {business.address.postcode}: {town.driveTime}.
+                Planning and building control here sit with {town.council}.
+              </p>
+            </div>
+            <div class="border-2 border-ink lg:col-span-8">
+              <iframe src={`https://maps.google.com/maps?q=${encodeURIComponent(data.mapQuery)}&output=embed`}
+                width="100%" height="380" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={`Map of ${data.name}`}></iframe>
+            </div>
+          </div>
+        </section>
+      )}
+      {k === "reviews" && <Testimonials />}
+      {k === "cost" && (
+        <section class="border-y-2 border-ink bg-white">
+          <div class="wrap grid gap-8 py-12 lg:grid-cols-12 lg:items-center">
+            <h2 class="heading-lg lg:col-span-4">Roof repair costs in {data.name}</h2>
+            <p class="body-copy lg:col-span-6">{data.costText}</p>
+            <div class="lg:col-span-2 lg:text-right"><a href="/roof-repair-cost" class="btn-line">Read the cost guide</a></div>
+          </div>
+        </section>
+      )}
+    </>
+  ))}
 
-  <!-- Featured services -->
-  <section class="bg-white border-y border-slate/10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">Roof repairs {data.name} asks for most</h2>
-      <div class="mt-12 grid md:grid-cols-3 gap-6">
-        {data.featured.map((f) => (
-          <a href={f.href} class="group rounded-xl border border-slate/15 bg-paper p-6 hover:border-brand transition-colors flex flex-col">
-            <h3 class="text-lg font-bold text-ink group-hover:text-brand-dark">{f.name}</h3>
-            <p class="mt-2 text-sm text-slate/80 flex-1">{f.text}</p>
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-dark">
-              Read more<span aria-hidden="true">&rarr;</span>
-              <span class="sr-only">about {f.name.toLowerCase()} in {data.name}</span>
-            </span>
-          </a>
-        ))}
+  <FaqList heading={`${data.name} roof repair questions`} faqs={data.faqs} />
+
+  <!-- Areas -->
+  <section class="band band-ruled bg-white">
+    <div class="wrap grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="kicker">Our patch</p>
+        <h2 class="mt-3 heading-lg">Other towns we cover, and what we do there</h2>
       </div>
-      <p class="mt-8 text-center text-sm text-slate/60">
-        Those three come up most on {data.name} roofs. Everything else in the services menu is
-        covered here as well.
-      </p>
-      {townSubs.length > 0 && (
-        <div class="mt-6 flex flex-wrap justify-center gap-3">
-          <span class="text-sm font-semibold text-ink self-center">More services in {data.name}:</span>
-          {townSubs.map((s) => (
-            <a href={`/${subSlug(s.service, s.town)}`} class="rounded-md border border-brand/40 bg-brand/5 px-4 py-2 text-sm font-semibold text-ink hover:border-brand hover:text-brand-dark">
-              {subServices.find((x) => x.key === s.service)!.name} {data.name}
-            </a>
+      <div class="lg:col-span-8">
+        <p class="body-copy">
+          The same services and the same guarantee apply across every town below, from the Norbury
+          end of the borough down to Caterham.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a href="/" class="chip">Croydon</a>
+          {locations.map((l) => (
+            l.slug === data.slug
+              ? <span class="chip-on" aria-current="page">{l.name}</span>
+              : <a href={`/${l.slug}`} class="chip">{l.name}</a>
           ))}
         </div>
-      )}
-    </div>
-  </section>
-
-  <!-- Town benefits -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">{data.benefitsHeading}</h2>
-    <p class="mt-8 text-center text-slate/70 max-w-3xl mx-auto">{data.benefitsIntro}</p>
-    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
-      {data.benefits.map((b) => (
-        <div class="border-t-2 border-brand pt-5">
-          <h3 class="text-base font-bold text-ink">{b.title}</h3>
-          <p class="mt-2 text-sm text-slate/80">{b.text}</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {serviceLinks.map((x) => <a href={x.slug} class="chip">{x.name}</a>)}
         </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Insight stat -->
-  <section class="bg-brand/5 border-y border-brand/20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 text-center">
-      <p class="text-xl sm:text-2xl font-semibold text-ink leading-snug">"{data.insight}"</p>
-      <p class="mt-4 text-sm text-slate/60">Based on {data.name} jobs handled by {business.name}</p>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="bg-ink text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl sm:text-4xl font-bold text-center rule rule-center">A roof repair in {data.name}, step by step</h2>
-      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {steps.map((step, i) => (
-          <div class="rounded-xl border border-steel bg-slate p-6">
-            <div class="text-brand-light text-3xl font-bold">{String(i + 1).padStart(2, "0")}</div>
-            <h3 class="mt-2 text-lg font-semibold text-white">{step.h}</h3>
-            <p class="mt-2 text-steel-light/80 text-sm">{step.p}</p>
-          </div>
-        ))}
       </div>
     </div>
   </section>
 
-  <Guarantee />
-
-  <!-- Things to do -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">What to do in {data.name}</h2>
-    <p class="mt-8 text-center text-slate/70 max-w-3xl mx-auto">
-      Nothing to do with roofs. Three places worth an afternoon if you live here or are thinking
-      of moving in.
-    </p>
-    <div class="mt-10 grid sm:grid-cols-3 gap-6">
-      {data.attractions.map((a) => (
-        <div class="rounded-xl border border-slate/15 bg-white overflow-hidden shadow-sm flex flex-col">
-          <img src={img(a.publicId, 600)} alt={a.alt} class="w-full object-cover aspect-[3/2]"
-            width="600" height="400" loading="lazy" />
-          <div class="p-5 flex flex-col flex-1">
-            <h3 class="text-lg font-bold text-ink">{a.name}</h3>
-            <p class="mt-2 text-sm text-slate/80 flex-1">{a.text}</p>
-            <a href={a.mapLink} target="_blank" rel="noopener noreferrer"
-              class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-dark hover:underline">
-              View on Google Maps<span aria-hidden="true">&rarr;</span>
-              <span class="sr-only">- {a.name}</span>
-            </a>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Map -->
-  <section class="bg-white border-y border-slate/10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">Where {data.name} sits on our patch</h2>
-      <p class="mt-6 text-center text-slate/70 max-w-3xl mx-auto">
-        From our base on {business.address.street}, {business.address.postcode}: {town.driveTime}.
-        Planning and building control here sit with {town.council}.
-      </p>
-      <div class="mt-8 rounded-xl overflow-hidden border border-slate/15 shadow-sm">
-        <iframe
-          src={`https://maps.google.com/maps?q=${encodeURIComponent(data.mapQuery)}&output=embed`}
-          width="100%"
-          height="400"
-          style="border:0;"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title={`Map of ${data.name}`}
-        ></iframe>
+  <!-- Final call -->
+  <section class="bg-brand text-white">
+    <div class="wrap grid gap-8 py-14 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-8">
+        <h2 class="text-[2rem] sm:text-[2.4rem] font-extrabold leading-[1.1]">{data.finalH}</h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-white/90">{data.finalP}</p>
       </div>
-    </div>
-  </section>
-
-  <Reviews />
-
-  <!-- Service area -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 text-center">
-    <h2 class="text-2xl sm:text-3xl font-bold text-ink">Other towns we cover, and what we do there</h2>
-    <p class="mt-6 text-slate/70 max-w-3xl mx-auto">
-      The same services and the same guarantee apply across every town below, from the Norbury
-      end of the borough down to Caterham.
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-2">
-      <a href="/" class="rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-white hover:bg-slate">Croydon</a>
-      {locations.map((l) => (
-        l.slug === data.slug ? (
-          <span class="rounded-full bg-brand px-4 py-1.5 text-sm font-semibold text-white" aria-current="page">{l.name}</span>
-        ) : (
-          <a href={`/${l.slug}`} class="rounded-full border border-slate/20 bg-white px-4 py-1.5 text-sm text-slate/80 hover:border-brand hover:text-brand-dark">{l.name}</a>
-        )
-      ))}
-    </div>
-    <div class="mt-6 flex flex-wrap justify-center gap-2">
-      {serviceLinks.map((s) => (
-        <a href={s.slug} class="rounded-full border border-brand/30 bg-brand/5 px-4 py-1.5 text-sm text-ink hover:border-brand hover:text-brand-dark">{s.name}</a>
-      ))}
-    </div>
-  </section>
-
-  <!-- Cost -->
-  <section class="bg-slate text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-      <h2 class="text-3xl sm:text-4xl font-bold">Roof repair costs in {data.name}</h2>
-      <p class="mt-6 text-steel-light max-w-3xl mx-auto">{data.costText}</p>
-      <a href="/roof-repair-cost" class="mt-8 inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink">
-        Read the cost guide
-      </a>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">{data.name} roof repair questions</h2>
-    <div class="mt-10 max-w-3xl mx-auto divide-y divide-slate/15">
-      {data.faqs.map((faq) => (
-        <div class="py-6">
-          <h3 class="text-lg font-semibold text-ink">{faq.question}</h3>
-          <p class="mt-2 text-slate/80">{faq.answer}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Final CTA -->
-  <section class="bg-ink text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-      <h2 class="text-3xl sm:text-4xl font-bold">{data.finalH}</h2>
-      <p class="mt-6 text-steel-light max-w-2xl mx-auto">{data.finalP}</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href={business.phoneHref} class="inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink">
-          Call {business.phone}
-        </a>
-        <a href="/contact" class="inline-flex items-center rounded-md border border-steel-light/40 px-6 py-3 text-base font-semibold text-white hover:bg-white/10">
-          Book A Free Look
-        </a>
+      <div class="flex flex-col gap-3 lg:col-span-4">
+        <a href={business.phoneHref} class="inline-flex justify-center bg-ink px-6 py-3 text-lg font-bold text-white hover:bg-white hover:text-ink">Call {business.phone}</a>
+        <a href="/contact" class="inline-flex justify-center border-2 border-white px-6 py-[0.6rem] font-bold text-white hover:bg-white hover:text-brand-dark">Book A Free Look</a>
       </div>
     </div>
   </section>

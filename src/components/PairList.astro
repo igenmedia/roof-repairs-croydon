@@ -1,0 +1,47 @@
+---
+// Title/text pairs (benefits, symptoms) in one of three treatments, so pages
+// sharing a template don't share a layout (src/data/variants.ts).
+import type { PairStyle } from "../data/variants";
+
+interface Props {
+  items: { title: string; text: string }[];
+  style: PairStyle;
+  headers?: [string, string];
+}
+const { items, style, headers = ["", ""] } = Astro.props;
+---
+{style === "list" && (
+  <ol class="ruled-list mt-8">
+    {items.map((it, i) => (
+      <li class="grid gap-2 sm:grid-cols-12">
+        <span class="text-sm font-bold tabular-nums text-brand-dark sm:col-span-1">{String(i + 1).padStart(2, "0")}</span>
+        <h3 class="font-bold text-ink sm:col-span-4">{it.title}</h3>
+        <p class="body-copy sm:col-span-7">{it.text}</p>
+      </li>
+    ))}
+  </ol>
+)}
+{style === "table" && (
+  <div class="mt-8 overflow-x-auto">
+    <table class="data-table min-w-[36rem]">
+      {headers[0] && (
+        <thead><tr><th scope="col" class="w-1/3">{headers[0]}</th><th scope="col">{headers[1]}</th></tr></thead>
+      )}
+      <tbody>
+        {items.map((it) => (
+          <tr><th scope="row"><h3 class="text-base">{it.title}</h3></th><td class="body-copy">{it.text}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+{style === "columns" && (
+  <div class="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+    {items.map((it) => (
+      <div class="border-t-2 border-ink pt-4">
+        <h3 class="font-bold text-ink">{it.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate/85">{it.text}</p>
+      </div>
+    ))}
+  </div>
+)}

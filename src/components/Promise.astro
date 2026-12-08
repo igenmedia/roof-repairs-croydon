@@ -10,11 +10,22 @@ import { business } from "../data/business";
 // one without a specific manufacturer to attach it to.
 const years = business.workmanshipGuaranteeYears;
 ---
-<section class="bg-slate text-white">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
-    <div>
-      <h2 class="text-3xl sm:text-4xl font-bold rule">The {years} year guarantee, and why it is safe to offer</h2>
-      <p class="mt-6 text-steel-light">
+<section class="band band-ruled bg-white">
+  <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-start">
+    <div class="lg:col-span-4">
+      <p class="text-[7rem] sm:text-[9rem] font-extrabold leading-none tracking-tighter text-brand">{years}</p>
+      <p class="-mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-ink">Years, in writing</p>
+      <dl class="mt-8 text-sm">
+        <div class="flex justify-between border-b border-ink/15 py-3"><dt class="font-semibold text-ink">Workmanship guarantee</dt><dd>{years} year</dd></div>
+        <div class="flex justify-between border-b border-ink/15 py-3"><dt class="font-semibold text-ink">Roofs put right</dt><dd>{business.repairsCompleted}</dd></div>
+        <div class="flex justify-between border-b border-ink/15 py-3"><dt class="font-semibold text-ink">Public liability insurance</dt><dd>Covered</dd></div>
+        <div class="flex justify-between border-b border-ink/15 py-3"><dt class="font-semibold text-ink">Maker's own warranty</dt><dd>Per product</dd></div>
+      </dl>
+    </div>
+    <div class="lg:col-span-8">
+      <p class="kicker">The guarantee</p>
+      <h2 class="mt-3 heading-xl">The {years} year guarantee, and why it is safe to offer</h2>
+      <p class="mt-6 body-copy">
         Promising a roof will stay dry is easy. What counts is what happens if it does not. Work
         booked through {business.name} carries a {years} year workmanship guarantee, on paper,
         handed to you on the day and written in language you can actually read. The slates, tiles,
@@ -22,7 +33,7 @@ const years = business.workmanshipGuaranteeYears;
         that. It varies by product, so you get told which cover applies to your job rather than one
         headline number that would be wrong on most of them.
       </p>
-      <p class="mt-4 text-steel-light">
+      <p class="mt-4 body-copy">
         Here is the reason a guarantee like that is not a risk. Repairs come back for one reason
         above all others: the fault was never found in the first place. Somebody went up, saw a
         stain on the ceiling below, mended whatever looked worst directly above it, and left.
@@ -30,30 +41,12 @@ const years = business.workmanshipGuaranteeYears;
         a rafter and travels along the rafter before it finds anywhere to fall. On a wide hipped
         roof in Sanderstead or Shirley that can be five metres from where it came in.
       </p>
-      <p class="mt-4 text-steel-light">
+      <p class="mt-4 body-copy">
         Find the entry point and the repair holds for years. Miss it and no amount of guarantee
         wording helps anybody. That is why the survey happens before the price, and it is why, if
         the same water finds its way back into your house inside the guarantee period, putting it
         right costs you nothing.
       </p>
-    </div>
-    <div class="grid grid-cols-2 gap-4">
-      <div class="rounded-xl border border-brand/40 bg-ink p-6 text-center">
-        <p class="text-3xl font-bold text-brand-light leading-tight">{years} year</p>
-        <p class="mt-2 text-sm font-semibold text-white uppercase tracking-wide">Workmanship guarantee</p>
-      </div>
-      <div class="rounded-xl border border-brand/40 bg-ink p-6 text-center">
-        <p class="text-3xl font-bold text-brand-light leading-tight">{business.repairsCompleted}</p>
-        <p class="mt-2 text-sm font-semibold text-white uppercase tracking-wide">Roofs put right</p>
-      </div>
-      <div class="rounded-xl border border-steel bg-ink p-6 text-center">
-        <p class="text-2xl font-bold text-white leading-tight">Covered</p>
-        <p class="mt-2 text-sm font-semibold text-steel-light uppercase tracking-wide">Public liability insurance</p>
-      </div>
-      <div class="rounded-xl border border-steel bg-ink p-6 text-center">
-        <p class="text-2xl font-bold text-white leading-tight">Per product</p>
-        <p class="mt-2 text-sm font-semibold text-steel-light uppercase tracking-wide">Maker's own warranty</p>
-      </div>
     </div>
   </div>
 </section>

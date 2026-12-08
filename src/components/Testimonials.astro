@@ -39,36 +39,27 @@ const reviews = [
   },
 ];
 ---
-<section class="bg-ink">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-white text-center rule rule-center">What Croydon homeowners say</h2>
-    <p class="mt-8 text-center text-steel-light/70 max-w-2xl mx-auto">
-      From roads across the borough, once the ladders had gone.
-    </p>
-    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      {reviews.map((r) => (
-        <figure class="rounded-xl border border-steel bg-slate p-6 flex flex-col">
-          <div class="flex text-brand-light" aria-hidden="true">
-            {Array.from({ length: 5 }).map(() => (
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5">
-                <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
-              </svg>
-            ))}
-          </div>
-          <blockquote class="mt-4 text-steel-light text-sm leading-relaxed flex-1">"{r.quote}"</blockquote>
-          <figcaption class="mt-4 text-sm">
-            <span class="font-semibold text-white">{r.name}</span>
-            <span class="text-steel-light/60"> - {r.location}</span>
-          </figcaption>
+<section class="band bg-paper" aria-labelledby="said-heading">
+  <div class="wrap">
+    <p class="kicker">In their words</p>
+    <h2 id="said-heading" class="mt-3 heading-xl">What Croydon homeowners say</h2>
+    <p class="mt-4 body-copy max-w-2xl">From roads across the borough, once the ladders had gone.</p>
+    <figure class="mt-10 border-l-4 border-brand pl-6 sm:pl-10">
+      <blockquote class="text-xl sm:text-2xl font-semibold leading-snug text-ink">"{reviews[0].quote}"</blockquote>
+      <figcaption class="mt-4 text-sm font-semibold uppercase tracking-wider text-slate/70">{reviews[0].name}, {reviews[0].location}</figcaption>
+    </figure>
+    <div class="mt-12 grid gap-x-12 md:grid-cols-2">
+      {reviews.slice(1).map((r) => (
+        <figure class="border-t border-ink/15 py-6">
+          <blockquote class="body-copy">"{r.quote}"</blockquote>
+          <figcaption class="mt-3 text-sm"><span class="font-bold text-ink">{r.name}</span> <span class="text-slate/60">/ {r.location}</span></figcaption>
         </figure>
       ))}
-      <div class="rounded-xl border border-dashed border-steel bg-slate/50 p-6 flex flex-col justify-center text-center">
-        <p class="text-brand-light font-bold">Had us out to your roof?</p>
-        <p class="mt-2 text-sm text-steel-light/70">
-          Two minutes writing a review does more for a small local firm than any amount of
-          advertising, and it helps the next person in Croydon work out who to ring.
-        </p>
-      </div>
     </div>
+    <p class="mt-6 border-t-2 border-ink pt-5 text-sm text-slate/80">
+      <strong class="text-ink">Had us out to your roof?</strong>
+      Two minutes writing a review does more for a small local firm than any amount of
+      advertising, and it helps the next person in Croydon work out who to ring.
+    </p>
   </div>
 </section>

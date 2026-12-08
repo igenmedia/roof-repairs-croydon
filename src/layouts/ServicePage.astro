@@ -2,19 +2,30 @@
 import Layout from "./Layout.astro";
 import { business, img } from "../data/business";
 import { locations } from "../data/locations";
-import ContactForm from "../components/ContactForm.astro";
-import StatsBar from "../components/StatsBar.astro";
+import PageHero from "../components/PageHero.astro";
+import TrackRecord from "../components/TrackRecord.astro";
+import Timeline from "../components/Timeline.astro";
+import FaqList from "../components/FaqList.astro";
+import PairList from "../components/PairList.astro";
 import RealWork from "../components/RealWork.astro";
 import { getRealWork } from "../data/realWork";
-import Reviews from "../components/Reviews.astro";
-import Guarantee from "../components/Guarantee.astro";
+import Testimonials from "../components/Testimonials.astro";
+import Promise from "../components/Promise.astro";
 import NextPage from "../components/NextPage.astro";
-import type { ServiceData } from "../data/services";
+import { services, type ServiceData } from "../data/services";
+import { variant, arrange } from "../data/variants";
 
 interface Props { service: ServiceData }
 const { service } = Astro.props;
 const heroImg = img(service.heroPublicId, 1200);
 const area = business.location;
+const v = variant(services.findIndex((x) => x.slug === service.slug));
+// Sections below the hero, Real Work and figures, in one of four orders.
+const sections = arrange(
+  ["symptoms", "benefits", "local", "process", "lookFor", "compare", "promise", "teaser"] as const,
+  v.order,
+  [[0, 1, 2, 3, 4, 5, 6, 7], [2, 0, 3, 1, 6, 5, 7, 4], [0, 2, 1, 5, 3, 4, 7, 6], [1, 0, 2, 3, 5, 6, 4, 7]],
+);
 
 // Six steps, not the eight most roofing sites run. Each one is a decision point
 // where the customer is told something, which is the point being made.
@@ -90,261 +101,197 @@ const serviceSchema = {
   ogImage={heroImg}
   schema={[faqSchema, breadcrumbSchema, serviceSchema]}
 >
-  <!-- Hero -->
-  <section class="relative bg-ink text-white overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-slate via-ink to-ink" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16 grid lg:grid-cols-2 gap-10 items-center">
-      <div>
-        <nav aria-label="Breadcrumb" class="text-xs text-steel-light/60">
-          <a href="/" class="hover:text-brand-light">Home</a>
-          <span class="mx-2 text-steel">/</span>
-          <span class="text-steel-light">{service.serviceName}</span>
-        </nav>
-        <p class="mt-4 inline-flex items-center rounded-full border border-brand/50 bg-brand/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-light">
-          {service.serviceName} · Croydon &amp; the CR postcodes
-        </p>
-        <h1 class="mt-4 text-4xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
-          <a href="/" class="text-white hover:text-brand-light transition-colors">{service.h1}</a>
-        </h1>
-        <h2 class="mt-4 text-xl font-semibold text-brand-light">{service.h2}</h2>
-        <h3 class="mt-3 text-lg font-semibold text-steel-light">{service.h3}</h3>
-        <p class="mt-6 text-lg text-steel-light">{service.intro}</p>
-        <div class="mt-8 flex flex-wrap gap-4">
-          <a href={business.phoneHref} class="inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink">
-            Call {business.phone}
-          </a>
-          <a href="/contact" class="inline-flex items-center rounded-md border border-steel-light/40 px-6 py-3 text-base font-semibold text-white hover:bg-white/10">
-            Book A Free Look
-          </a>
-        </div>
-      </div>
-      <div>
-        <img
-          src={heroImg}
-          alt={service.heroAlt}
-          class="w-full rounded-xl shadow-2xl object-cover aspect-[4/3] ring-1 ring-white/10"
-          width="1200" height="900" fetchpriority="high" loading="eager"
-        />
-      </div>
-    </div>
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-12 lg:pb-16">
-      <ContactForm page={`${service.serviceName} (service page)`} title={`Free ${service.serviceName.toLowerCase()} quote`} />
-    </div>
-  </section>
+  <PageHero
+    crumbs={[{ label: service.serviceName }]}
+    kicker={`${service.serviceName} / Croydon & the CR postcodes`}
+    h1={service.h1}
+    h2={service.h2}
+    h3={service.h3}
+    intro={service.intro}
+    image={{ src: heroImg, alt: service.heroAlt }}
+    formPage={`${service.serviceName} (service page)`}
+    formTitle={`Free ${service.serviceName.toLowerCase()} quote`}
+  />
 
   <RealWork {...getRealWork(service.slug.slice(1))} />
 
-  <StatsBar />
+  <TrackRecord />
 
-  <!-- Symptom to cause. The diagnostic spine of the page. -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">What you are seeing, and what it usually means</h2>
-    <p class="mt-8 text-center text-slate/70 max-w-3xl mx-auto">
-      None of this replaces somebody actually looking at your roof, but it will tell you roughly
-      what you are dealing with and how much of a hurry to be in.
-    </p>
-    <div class="mt-10 grid md:grid-cols-2 gap-px bg-slate/15 rounded-xl overflow-hidden border border-slate/15">
-      {service.symptoms.map((s) => (
-        <div class="bg-white p-6">
-          <h3 class="text-base font-bold text-brand-dark">{s.sign}</h3>
-          <p class="mt-2 text-sm text-slate/80">{s.cause}</p>
-        </div>
-      ))}
-    </div>
-    {service.relatedGuide && (
-      <p class="mt-8 text-center text-slate/80">
-        {service.relatedGuide.lead}{" "}
-        <a href={service.relatedGuide.href} class="font-semibold text-brand-dark underline underline-offset-2 hover:text-brand">{service.relatedGuide.text}</a>
-      </p>
-    )}
-  </section>
-
-  <!-- Benefits -->
-  <section class="bg-white border-y border-slate/10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">Why use us for {service.serviceName.toLowerCase()} in {area}</h2>
-      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {service.benefits.map((b) => (
-          <div class="rounded-xl border border-slate/15 bg-paper p-6">
-            <h3 class="text-lg font-bold text-ink">{b.title}</h3>
-            <p class="mt-2 text-sm text-slate/80">{b.text}</p>
+  {sections.map((k) => (
+    <>
+      {k === "symptoms" && (
+        <section class="band band-ruled bg-paper">
+          <div class="wrap">
+            <p class="kicker">Reading the signs</p>
+            <h2 class="mt-3 heading-xl max-w-3xl">What you are seeing, and what it usually means</h2>
+            <p class="mt-4 body-copy max-w-3xl">
+              None of this replaces somebody actually looking at your roof, but it will tell you roughly
+              what you are dealing with and how much of a hurry to be in.
+            </p>
+            <PairList style={v.style === "table" ? "list" : "table"} headers={["What you see", "What it usually means"]}
+              items={service.symptoms.map((x) => ({ title: x.sign, text: x.cause }))} />
+            {service.relatedGuide && (
+              <p class="mt-8 body-copy">
+                {service.relatedGuide.lead}{" "}
+                <a href={service.relatedGuide.href} class="link-clay">{service.relatedGuide.text}</a>
+              </p>
+            )}
           </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- Local angle -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
-    <div>
-      <img src={img(service.localAngle.publicId, 800)} alt={service.localAngle.alt}
-        class="w-full rounded-xl shadow-lg object-cover aspect-[4/3]" width="800" height="600" loading="lazy" />
-    </div>
-    <div>
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink rule">{service.localAngle.h}</h2>
-      <p class="mt-6 text-slate/80">{service.localAngle.p}</p>
-    </div>
-  </section>
-
-  <!-- Insight stat -->
-  <section class="bg-brand/5 border-y border-brand/20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 text-center">
-      <p class="text-xl sm:text-2xl font-semibold text-ink leading-snug">"{service.insight}"</p>
-      <p class="mt-4 text-sm text-slate/60">
-        Based on the {service.serviceName.toLowerCase()} jobs handled by {business.name}
-      </p>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section class="bg-ink text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl sm:text-4xl font-bold text-center rule rule-center">How a {service.serviceName.toLowerCase()} job runs</h2>
-      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {process.map((step) => (
-          <div class="rounded-xl border border-steel bg-slate p-6">
-            <div class="text-brand-light text-3xl font-bold">{step.n}</div>
-            <h3 class="mt-2 text-lg font-semibold text-white">{step.h}</h3>
-            <p class="mt-2 text-steel-light/80 text-sm">{step.p}</p>
+        </section>
+      )}
+      {k === "benefits" && (
+        <section class="band band-ruled bg-white">
+          <div class="wrap">
+            <p class="kicker">Why us</p>
+            <h2 class="mt-3 heading-xl">Why use us for {service.serviceName.toLowerCase()} in {area}</h2>
+            <PairList style={v.style} items={service.benefits} />
+            <figure class="mt-12 border-l-4 border-brand pl-6">
+              <blockquote class="text-xl font-semibold leading-snug text-ink">"{service.insight}"</blockquote>
+              <figcaption class="mt-3 text-sm text-slate/60">
+                Based on the {service.serviceName.toLowerCase()} jobs handled by {business.name}
+              </figcaption>
+            </figure>
           </div>
-        ))}
-      </div>
+        </section>
+      )}
+      {k === "local" && (
+        <section class="band band-ruled bg-white">
+          <div class="wrap grid gap-10 lg:grid-cols-12 lg:items-center">
+            <img src={img(service.localAngle.publicId, 800)} alt={service.localAngle.alt}
+              class="w-full object-cover aspect-[16/10] lg:col-span-6" width="800" height="500" loading="lazy" />
+            <div class="lg:col-span-6">
+              <p class="kicker">Croydon specifically</p>
+              <h2 class="mt-3 heading-xl">{service.localAngle.h}</h2>
+              <p class="mt-6 body-copy">{service.localAngle.p}</p>
+            </div>
+          </div>
+        </section>
+      )}
+      {k === "process" && (
+        <Timeline heading={`How a ${service.serviceName.toLowerCase()} job runs`} steps={process.map((x) => ({ h: x.h, p: x.p }))} tone="paper" />
+      )}
+      {k === "lookFor" && (
+        <section class="band band-ruled bg-white">
+          <div class="wrap grid gap-10 lg:grid-cols-12">
+            <div class="lg:col-span-4">
+              <p class="kicker">Choosing a roofer</p>
+              <h2 class="mt-3 heading-xl">Three questions worth asking whoever you use</h2>
+              <p class="mt-4 body-copy">Including us. If the answers do not stand up, that tells you something useful.</p>
+            </div>
+            <ol class="ruled-list lg:col-span-8">
+              {service.whatToLook.map((w, i) => (
+                <li>
+                  <h3 class="flex gap-3 text-lg font-bold text-ink"><span class="text-brand">Q{i + 1}</span>{w.h}</h3>
+                  <p class="mt-2 body-copy">{w.p}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+      {k === "compare" && (
+        <section class="band band-ruled bg-paper">
+          <div class="wrap">
+            <p class="kicker">Side by side</p>
+            <h2 class="mt-3 heading-xl">{service.comparison.header}</h2>
+            <p class="mt-4 body-copy max-w-3xl">{service.comparison.intro}</p>
+            <div class="mt-8 overflow-x-auto">
+              <table class="data-table min-w-[40rem] bg-white">
+                <thead>
+                  <tr>
+                    <th scope="col"><span class="sr-only">Comparison point</span></th>
+                    <th scope="col" class="!text-brand-dark">{service.comparison.proLabel}</th>
+                    <th scope="col">{service.comparison.altLabel}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {service.comparison.rows.map((r) => (
+                    <tr><th scope="row">{r.label}</th><td>{r.pro}</td><td class="text-slate/70">{r.alt}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+      {k === "promise" && <Promise />}
+      {k === "teaser" && (
+        <section class="bg-ink text-white">
+          <div class="wrap grid lg:grid-cols-12">
+            <div class="py-12 lg:col-span-7 lg:py-16 lg:pr-12">
+              <h2 class="text-[2rem] sm:text-[2.4rem] font-extrabold leading-[1.1]">{service.teaser.h}</h2>
+              <p class="mt-6 leading-relaxed text-steel-light">{service.teaser.p}</p>
+              <a href={service.teaser.ctaHref} class="mt-7 btn-clay">{service.teaser.ctaText} &rarr;</a>
+            </div>
+            <img src={img(service.teaser.publicId, 800)} alt={service.teaser.alt}
+              class="h-full w-full object-cover aspect-[16/10] lg:col-span-5 lg:aspect-auto" width="800" height="500" loading="lazy" />
+          </div>
+        </section>
+      )}
+    </>
+  ))}
+
+  <!-- Cost -->
+  <section class="border-y-2 border-ink bg-white">
+    <div class="wrap grid gap-8 py-12 lg:grid-cols-12 lg:items-center">
+      <h2 class="heading-lg lg:col-span-4">What {service.serviceName.toLowerCase()} costs in {area}</h2>
+      <p class="body-copy lg:col-span-6">{service.costText}</p>
+      <div class="lg:col-span-2 lg:text-right"><a href="/roof-repair-cost" class="btn-line">See the full cost guide</a></div>
     </div>
   </section>
 
-  <Guarantee />
-
-  <!-- What to look for -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">Three questions worth asking whoever you use</h2>
-    <p class="mt-8 text-center text-slate/70 max-w-3xl mx-auto">
-      Including us. If the answers do not stand up, that tells you something useful.
-    </p>
-    <div class="mt-10 grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-      {service.whatToLook.map((w) => (
-        <div class="border-t-2 border-brand pt-5">
-          <h3 class="text-lg font-bold text-ink">{w.h}</h3>
-          <p class="mt-2 text-slate/80">{w.p}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Comparison -->
-  <section class="bg-white border-y border-slate/10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">{service.comparison.header}</h2>
-      <p class="mt-8 text-center text-slate/70 max-w-3xl mx-auto">{service.comparison.intro}</p>
-      <div class="mt-10 overflow-x-auto">
-        <table class="w-full text-left border border-slate/15 rounded-lg overflow-hidden bg-white">
-          <thead class="bg-ink text-white">
-            <tr>
-              <th class="p-4 font-semibold" scope="col"><span class="sr-only">Comparison point</span></th>
-              <th class="p-4 font-semibold" scope="col">{service.comparison.proLabel}</th>
-              <th class="p-4 font-semibold" scope="col">{service.comparison.altLabel}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate/10 text-sm">
-            {service.comparison.rows.map((r) => (
-              <tr>
-                <th scope="row" class="p-4 font-semibold text-ink text-left align-top">{r.label}</th>
-                <td class="p-4 text-slate/80 align-top">{r.pro}</td>
-                <td class="p-4 text-slate/80 align-top">{r.alt}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <!-- Teaser -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
-    <div class="order-2 lg:order-1">
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink rule">{service.teaser.h}</h2>
-      <p class="mt-6 text-slate/80">{service.teaser.p}</p>
-      <a href={service.teaser.ctaHref} class="mt-6 inline-flex items-center gap-1 text-brand-dark font-semibold hover:underline">
-        {service.teaser.ctaText}<span aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
-    <div class="order-1 lg:order-2">
-      <img src={img(service.teaser.publicId, 800)} alt={service.teaser.alt}
-        class="w-full rounded-xl shadow-lg object-cover aspect-[4/3]" width="800" height="600" loading="lazy" />
-    </div>
-  </section>
-
-  <!-- Cost teaser -->
-  <section class="bg-slate text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-      <h2 class="text-3xl sm:text-4xl font-bold">What {service.serviceName.toLowerCase()} costs in {area}</h2>
-      <p class="mt-6 text-steel-light max-w-3xl mx-auto">{service.costText}</p>
-      <a href="/roof-repair-cost" class="mt-8 inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink">
-        See the full cost guide
-      </a>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">{service.serviceName} - your questions</h2>
-    <div class="mt-10 max-w-3xl mx-auto divide-y divide-slate/15">
-      {service.faqs.map((faq) => (
-        <div class="py-6">
-          <h3 class="text-lg font-semibold text-ink">{faq.question}</h3>
-          <p class="mt-2 text-slate/80">{faq.answer}</p>
-        </div>
-      ))}
-    </div>
+  <FaqList heading={`${service.serviceName} - your questions`} faqs={service.faqs}>
     {service.related && service.related.length > 0 && (
-      <p class="mt-10 text-center text-slate/70">
-        <span class="mr-2">Also worth a look:</span>
+      <p class="mt-8 text-sm text-slate/75">
+        <span class="mr-2 font-semibold uppercase tracking-wider text-ink">Also worth a look:</span>
         {service.related.map((r, i) => (
           <>
-            {i > 0 && <span class="mx-2 text-slate/30">·</span>}
-            <a href={r.href} class="text-brand-dark font-semibold hover:underline">{r.label}</a>
+            {i > 0 && <span class="mx-2 text-slate/30">/</span>}
+            <a href={r.href} class="link-clay">{r.label}</a>
           </>
         ))}
       </p>
     )}
-  </section>
+  </FaqList>
 
-  <!-- Areas covered -->
-  <section class="bg-white border-y border-slate/10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 text-center">
-      <h2 class="text-2xl sm:text-3xl font-bold text-ink">Where we work</h2>
-      <p class="mt-6 text-slate/70 max-w-3xl mx-auto">
-        {service.serviceName} across the whole borough and over the boundary where it makes sense -
-        from the Victorian terraces at the Thornton Heath end up onto the chalk at Kenley, Coulsdon
-        and Sanderstead, and out to Wallington, Caterham, Warlingham and West Wickham.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-2">
-        <a href="/" class="rounded-full bg-ink px-4 py-1.5 text-sm font-semibold text-white hover:bg-slate">Croydon</a>
-        {locations.map((l) => (
-          <a href={`/${l.slug}`} class="rounded-full border border-slate/20 bg-paper px-4 py-1.5 text-sm text-slate/80 hover:border-brand hover:text-brand-dark">{l.name}</a>
-        ))}
+  <Testimonials />
+
+  <!-- Areas -->
+  <section class="band band-ruled bg-white">
+    <div class="wrap grid gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-4">
+        <p class="kicker">Our patch</p>
+        <h2 class="mt-3 heading-lg">Where we work</h2>
+      </div>
+      <div class="lg:col-span-8">
+        <p class="body-copy">
+          {service.serviceName} across the whole borough and over the boundary where it makes sense -
+          from the Victorian terraces at the Thornton Heath end up onto the chalk at Kenley, Coulsdon
+          and Sanderstead, and out to Wallington, Caterham, Warlingham and West Wickham.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a href="/" class="chip-on">Croydon</a>
+          {locations.map((l) => <a href={`/${l.slug}`} class="chip">{l.name}</a>)}
+        </div>
       </div>
     </div>
   </section>
 
-  <Reviews />
-
-  <!-- Final CTA -->
-  <section class="bg-ink text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
-      <h2 class="text-3xl sm:text-4xl font-bold">Get a free {service.serviceName.toLowerCase()} quote</h2>
-      <p class="mt-6 text-steel-light max-w-2xl mx-auto">
-        Ring and describe what you can see, or send a message and somebody will come out and put
-        their head in your loft. It costs nothing to find out what is wrong. The price you are
-        quoted is the price you pay. And if the answer turns out to be that it can wait another
-        few years, that is what you will be told.
-      </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href={business.phoneHref} class="inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink">
-          Call {business.phone}
-        </a>
-        <a href="/contact" class="inline-flex items-center rounded-md border border-steel-light/40 px-6 py-3 text-base font-semibold text-white hover:bg-white/10">
-          Book A Free Look
-        </a>
+  <!-- Final call -->
+  <section class="bg-brand text-white">
+    <div class="wrap grid gap-8 py-14 lg:grid-cols-12 lg:items-center">
+      <div class="lg:col-span-8">
+        <h2 class="text-[2rem] sm:text-[2.4rem] font-extrabold leading-[1.1]">Get a free {service.serviceName.toLowerCase()} quote</h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-white/90">
+          Ring and describe what you can see, or send a message and somebody will come out and put
+          their head in your loft. It costs nothing to find out what is wrong. The price you are
+          quoted is the price you pay. And if the answer turns out to be that it can wait another
+          few years, that is what you will be told.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 lg:col-span-4">
+        <a href={business.phoneHref} class="inline-flex justify-center bg-ink px-6 py-3 text-lg font-bold text-white hover:bg-white hover:text-ink">Call {business.phone}</a>
+        <a href="/contact" class="inline-flex justify-center border-2 border-white px-6 py-[0.6rem] font-bold text-white hover:bg-white hover:text-brand-dark">Book A Free Look</a>
       </div>
     </div>
   </section>

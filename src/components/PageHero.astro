@@ -1,0 +1,62 @@
+---
+// Light hero used on every page (DESIGN.md). The H1 links home on every page
+// except the homepage, per the project rule.
+import { business } from "../data/business";
+import ContactForm from "./ContactForm.astro";
+
+interface Crumb { label: string; href?: string }
+interface Props {
+  h1: string;
+  h2: string;
+  h3: string;
+  intro?: string;
+  kicker?: string;
+  crumbs?: Crumb[];
+  image?: { src: string; alt: string };
+  home?: boolean;
+  formPage: string;
+  formTitle: string;
+  /** Centred single column with the form under the intro (contact, cost...). */
+  centred?: boolean;
+}
+const { h1, h2, h3, intro, kicker, crumbs = [], image, home = false, formPage, formTitle, centred = false } = Astro.props;
+---
+<section class="bg-paper">
+  <div class:list={["wrap pt-10 pb-12 lg:pt-14", !centred && image && "grid gap-12 lg:grid-cols-12 lg:items-center"]}>
+    <div class:list={[!centred && image && "lg:col-span-7", centred && "mx-auto max-w-3xl"]}>
+      {crumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" class="text-xs uppercase tracking-[0.18em] text-slate/60">
+          <a href="/" class="hover:text-brand-dark">Home</a>
+          {crumbs.map((c) => (
+            <>
+              <span class="mx-2 text-brand">/</span>
+              {c.href ? <a href={c.href} class="hover:text-brand-dark">{c.label}</a> : <span class="text-ink">{c.label}</span>}
+            </>
+          ))}
+        </nav>
+      )}
+      {kicker && <p class="mt-5 kicker">{kicker}</p>}
+      <h1 class="mt-3 text-[2.4rem] sm:text-5xl lg:text-[3.6rem] font-extrabold leading-[1.02] tracking-tight text-ink">
+        {home ? h1 : <a href="/" class="hover:text-brand-dark">{h1}</a>}
+      </h1>
+      <h2 class="mt-5 text-xl font-semibold text-brand-dark">{h2}</h2>
+      <h3 class="mt-2 text-lg font-semibold text-slate/80">{h3}</h3>
+      {intro && <p class="mt-6 lede border-l-2 border-ink/15 pl-5">{intro}</p>}
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={business.phoneHref} class="btn-clay">Call {business.phone}</a>
+        <a href="/contact" class="btn-line">Book A Free Look</a>
+      </div>
+    </div>
+    {!centred && image && (
+      <div class="lg:col-span-5">
+        <div class="frame-offset">
+          <img src={image.src} alt={image.alt} class="w-full object-cover aspect-[3/2]"
+            width="1200" height="800" fetchpriority="high" loading="eager" />
+        </div>
+      </div>
+    )}
+  </div>
+  <div class="wrap pb-14">
+    <ContactForm page={formPage} title={formTitle} />
+  </div>
+</section>

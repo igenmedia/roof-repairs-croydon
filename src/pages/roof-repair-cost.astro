@@ -2,11 +2,11 @@
 import Layout from "../layouts/Layout.astro";
 import { business, img } from "../data/business";
 import ContactForm from "../components/ContactForm.astro";
-import StatsBar from "../components/StatsBar.astro";
+import TrackRecord from "../components/TrackRecord.astro";
 import RealWork from "../components/RealWork.astro";
 import { getRealWork } from "../data/realWork";
-import Guarantee from "../components/Guarantee.astro";
-import Reviews from "../components/Reviews.astro";
+import Promise from "../components/Promise.astro";
+import Testimonials from "../components/Testimonials.astro";
 import NextPage from "../components/NextPage.astro";
 
 const heroPublicId = "roof-repairs-croydon/site/roof-repair-cost-quote-paperwork-croydon";
@@ -117,24 +117,23 @@ const breadcrumbSchema = {
   ogImage={heroImg}
   schema={[faqSchema, breadcrumbSchema]}
 >
-  <section class="relative bg-ink text-white overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-slate via-ink to-ink" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center">
-      <nav aria-label="Breadcrumb" class="text-xs text-steel-light/60">
-        <a href="/" class="hover:text-brand-light">Home</a>
-        <span class="mx-2 text-steel">/</span>
-        <span class="text-steel-light">Roof Repair Cost</span>
+  <section class="bg-paper border-b border-ink/10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16 text-center">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate/60">
+        <a href="/" class="hover:text-brand-dark">Home</a>
+        <span class="mx-2 text-brand">/</span>
+        <span class="text-slate/80">Roof Repair Cost</span>
       </nav>
-      <h1 class="mt-4 text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-        <a href="/" class="text-white hover:text-brand-light transition-colors">Roof Repair Cost In Croydon</a>
+      <h1 class="mt-4 text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.04] text-ink">
+        <a href="/" class="text-ink hover:text-brand-dark">Roof Repair Cost In Croydon</a>
       </h1>
-      <h2 class="mt-4 text-xl font-semibold text-brand-light">
+      <h2 class="mt-4 text-xl font-semibold text-brand-dark">
         What should you actually expect to pay?
       </h2>
-      <h3 class="mt-3 text-lg font-semibold text-steel-light">
+      <h3 class="mt-3 text-lg font-semibold text-slate/80">
         Honest price bands for the jobs that come up most often, and what makes the figure move
       </h3>
-      <p class="mt-6 text-lg text-steel-light text-left">
+      <p class="mt-6 text-lg text-slate/80 text-left">
         Roofing prices are opaque, which suits the trade and does not suit you. So here are real
         bands for real jobs in this borough. They are bands rather than fixed figures because the
         biggest variable on a Croydon roof is usually not the repair at all - it is how hard the
@@ -150,21 +149,21 @@ const breadcrumbSchema = {
 
   <RealWork {...getRealWork("roof-repair-cost")} />
 
-  <StatsBar />
+  <TrackRecord />
 
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">Roof repair prices in Croydon</h2>
-    <p class="mt-8 text-center text-slate/70 max-w-3xl mx-auto">
+  <section class="wrap band">
+    <h2 class="heading-xl">Roof repair prices in Croydon</h2>
+    <p class="mt-4 body-copy max-w-3xl">
       Guide bands, inclusive of labour and materials, based on the work we do around the borough.
       Access is shown separately at the bottom because on many jobs it is the largest single line.
     </p>
     <div class="mt-10 overflow-x-auto">
-      <table class="w-full text-left border border-slate/15 rounded-lg overflow-hidden bg-white">
+      <table class="data-table bg-white">
         <thead class="bg-ink text-white">
           <tr>
-            <th class="p-4 font-semibold" scope="col">Job</th>
-            <th class="p-4 font-semibold" scope="col">Guide price</th>
-            <th class="p-4 font-semibold" scope="col">What it assumes</th>
+            <th  scope="col">Job</th>
+            <th  scope="col">Guide price</th>
+            <th  scope="col">What it assumes</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate/10 text-sm">
@@ -178,18 +177,18 @@ const breadcrumbSchema = {
         </tbody>
       </table>
     </div>
-    <p class="mt-6 text-center text-sm text-slate/60 max-w-3xl mx-auto">
+    <p class="mt-6 text-sm text-slate/60 max-w-3xl">
       These are guide figures to help you sanity check a quote, including ours. They are not a
       quotation, and no honest one can be given without somebody looking at the roof.
     </p>
   </section>
 
-  <section class="bg-white border-y border-slate/10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">Six things that move the price</h2>
+  <section class="band-ruled bg-white">
+    <div class="wrap band">
+      <h2 class="heading-xl">Six things that move the price</h2>
       <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {drivers.map((d) => (
-          <div class="rounded-xl border border-slate/15 bg-paper p-6">
+          <div class="border-t-2 border-ink pt-4">
             <h3 class="text-lg font-bold text-ink">{d.h}</h3>
             <p class="mt-2 text-sm text-slate/80">{d.p}</p>
           </div>
@@ -198,39 +197,39 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-12 items-center">
+  <section class="wrap band grid gap-12 lg:grid-cols-12 lg:items-center [&>*:first-child]:lg:col-span-7 [&>*:last-child]:lg:col-span-5">
     <div>
       <img src={img("roof-repairs-croydon/site/scaffolding-and-netting-on-building-croydon", 800)}
         alt="Scaffolding erected on a building in Croydon for roof access"
-        class="w-full rounded-xl shadow-lg object-cover aspect-[4/3]" width="800" height="600" loading="lazy" />
+        class="w-full object-cover aspect-[16/10]" width="800" height="600" loading="lazy" />
     </div>
     <div>
-      <h2 class="text-3xl sm:text-4xl font-bold text-ink rule">Why access is on its own line</h2>
-      <p class="mt-6 text-slate/80">
+      <h2 class="heading-xl">Why access is on its own line</h2>
+      <p class="mt-6 body-copy">
         Almost every complaint about roofing prices comes back to the same thing: the customer
         thought they were paying for a repair, and most of the money went on getting somebody
         safely to it. That is not a scandal - scaffold genuinely costs what it costs, and the
         alternative is somebody working unsafely on your house. What is unreasonable is hiding it
         inside a single figure so you cannot see it.
       </p>
-      <p class="mt-4 text-slate/80">
+      <p class="mt-4 body-copy">
         Every quote here separates access from work. If a twenty minute repair on your roof needs
         eight hundred pounds of scaffold, you will see both numbers and you can make an informed
         decision - including the decision to bundle other jobs into the same visit, or to wait
         until something else needs doing up there anyway.
       </p>
-      <p class="mt-4 text-slate/80">
+      <p class="mt-4 body-copy">
         It also makes quotes comparable. Two prices for the same job can only be compared if you
         can see what each of them included, which is the whole argument for itemising.
       </p>
     </div>
   </section>
 
-  <Guarantee />
+  <Promise />
 
-  <section class="bg-brand/5 border-y border-brand/20">
-    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-12 text-center">
-      <p class="text-xl sm:text-2xl font-semibold text-ink leading-snug">
+  <section class="border-y-2 border-ink bg-white">
+    <div class="wrap-narrow py-12">
+      <p class="border-l-4 border-brand pl-6 text-left text-xl sm:text-2xl font-semibold text-ink leading-snug">
         "On smaller repairs across the borough, getting somebody safely up to the work regularly
         costs more than the work itself."
       </p>
@@ -238,9 +237,9 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
-    <h2 class="text-3xl sm:text-4xl font-bold text-ink text-center rule rule-center">Questions about cost</h2>
-    <div class="mt-10 max-w-3xl mx-auto divide-y divide-slate/15">
+  <section class="wrap band">
+    <h2 class="heading-xl">Questions about cost</h2>
+    <div class="mt-8 max-w-3xl">
       {faqs.map((faq) => (
         <div class="py-6">
           <h3 class="text-lg font-semibold text-ink">{faq.question}</h3>
@@ -250,20 +249,20 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <Reviews />
+  <Testimonials />
 
   <section class="bg-ink text-white">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 text-center">
+    <div class="wrap band">
       <h2 class="text-3xl sm:text-4xl font-bold">Get a real figure, not a band</h2>
       <p class="mt-6 text-steel-light max-w-2xl mx-auto">
         The bands above are for orientation. For an actual number, somebody needs to look at your
         roof - which costs nothing, commits you to nothing, and takes about half an hour.
       </p>
       <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href={business.phoneHref} class="inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink">
+        <a href={business.phoneHref} class="btn-clay">
           Call {business.phone}
         </a>
-        <a href="/contact" class="inline-flex items-center rounded-md border border-steel-light/40 px-6 py-3 text-base font-semibold text-white hover:bg-white/10">
+        <a href="/contact" class="inline-flex items-center border-2 border-white px-6 py-[0.6rem] font-bold text-white hover:bg-white hover:text-ink">
           Book A Free Look
         </a>
       </div>

@@ -82,13 +82,13 @@ if (faqs.length) {
       <p class="mt-4 text-lg text-slate/70">{description}</p>
     </header>
 
-    <div class="prose prose-stone max-w-none prose-headings:font-heading prose-a:text-brand-dark prose-img:rounded-lg">
+    <div class="prose prose-stone max-w-none prose-headings:font-heading prose-a:text-brand-dark">
       <slot />
     </div>
 
     {faqs.length > 0 && (
       <section class="mt-12">
-        <h2 class="text-2xl sm:text-3xl font-bold text-ink">Frequently asked questions</h2>
+        <h2 class="heading-lg">Frequently asked questions</h2>
         <div class="mt-6 divide-y divide-slate/15">
           {faqs.map((f) => (
             <div class="py-5">
@@ -100,12 +100,12 @@ if (faqs.length) {
       </section>
     )}
 
-    <div class="mt-12 rounded-xl bg-ink text-white p-8 text-center">
+    <div class="mt-12 bg-ink text-white p-8 text-center">
       <h2 class="text-2xl font-bold">Free roof survey and a fixed written quote</h2>
       <p class="mt-2 text-steel-light">Anywhere in Croydon and the surrounding CR postcodes. No call-out fee.</p>
       <div class="mt-4 flex flex-wrap justify-center gap-3">
-        <a href={business.phoneHref} class="inline-flex items-center rounded-md bg-brand px-6 py-3 font-bold text-white hover:bg-brand-light hover:text-ink">Call {business.phone}</a>
-        <a href="/contact" class="inline-flex items-center rounded-md border border-steel-light/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Book A Free Look</a>
+        <a href={business.phoneHref} class="inline-flex items-center bg-brand px-6 py-3 font-bold text-white hover:bg-brand-light hover:text-ink">Call {business.phone}</a>
+        <a href="/contact" class="inline-flex items-center border border-steel-light/40 px-6 py-3 font-semibold text-white hover:bg-white/10">Book A Free Look</a>
       </div>
     </div>
   </article>

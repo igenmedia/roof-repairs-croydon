@@ -8,33 +8,33 @@ import { business } from "../data/business";
   description="Thanks for getting in touch with Roof Repairs Croydon. We will be in contact shortly to arrange your free roof survey."
   noindex={true}
 >
-  <section class="bg-ink text-white">
+  <section class="bg-paper border-b border-ink/10">
     <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-20 text-center">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="mx-auto h-16 w-16 text-brand-light" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="mx-auto h-16 w-16 text-brand-dark" aria-hidden="true">
         <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25Zm4.28 7.53-5.25 6a.75.75 0 0 1-1.14-.02l-2.25-2.75a.75.75 0 1 1 1.16-.95l1.68 2.05 4.68-5.35a.75.75 0 1 1 1.12.99Z" clip-rule="evenodd" />
       </svg>
       <h1 class="mt-6 text-4xl sm:text-5xl font-bold tracking-tight">
-        <a href="/" class="text-white hover:text-brand-light transition-colors">Thanks - Message Received</a>
+        <a href="/" class="text-ink hover:text-brand-dark">Thanks - Message Received</a>
       </h1>
-      <h2 class="mt-4 text-xl font-semibold text-brand-light">Somebody will be in touch shortly</h2>
-      <h3 class="mt-3 text-lg font-semibold text-steel-light">Usually the same working day, and always within one</h3>
-      <p class="mt-6 text-steel-light">
+      <h2 class="mt-4 text-xl font-semibold text-brand-dark">Somebody will be in touch shortly</h2>
+      <h3 class="mt-3 text-lg font-semibold text-slate/80">Usually the same working day, and always within one</h3>
+      <p class="mt-6 body-copy">
         We will ring to ask a couple of questions and arrange a time to come and look. If your
         problem is urgent and you would rather not wait for that call, ring straight through on
-        {" "}<a href={business.phoneHref} class="font-semibold text-white hover:text-brand-light">{business.phone}</a>.
+        {" "}<a href={business.phoneHref} class="font-semibold text-white hover:text-brand-dark">{business.phone}</a>.
       </p>
-      <p class="mt-4 text-steel-light">
+      <p class="mt-4 body-copy">
         While you are waiting, the
-        {" "}<a href="/common-roof-problems" class="font-semibold text-white hover:text-brand-light underline">roof problems guide</a>
+        {" "}<a href="/common-roof-problems" class="font-semibold text-white hover:text-brand-dark underline">roof problems guide</a>
         {" "}covers what most of these turn out to be, and the
-        {" "}<a href="/roof-repair-cost" class="font-semibold text-white hover:text-brand-light underline">cost guide</a>
+        {" "}<a href="/roof-repair-cost" class="font-semibold text-white hover:text-brand-dark underline">cost guide</a>
         {" "}gives you honest bands so nothing in the quote comes as a surprise.
       </p>
       <div class="mt-10 flex flex-wrap justify-center gap-4">
-        <a href={business.phoneHref} class="inline-flex items-center rounded-md bg-brand px-6 py-3 text-base font-bold text-white hover:bg-brand-light hover:text-ink">
+        <a href={business.phoneHref} class="btn-clay">
           Call {business.phone}
         </a>
-        <a href="/" class="inline-flex items-center rounded-md border border-steel-light/40 px-6 py-3 text-base font-semibold text-white hover:bg-white/10">
+        <a href="/" class="inline-flex items-center border-2 border-white px-6 py-[0.6rem] font-bold text-white hover:bg-white hover:text-ink">
           Back To The Homepage
         </a>
       </div>

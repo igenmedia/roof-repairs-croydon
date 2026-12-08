@@ -145,219 +145,154 @@ const year = new Date().getFullYear();
     ))}
   </head>
   <body class="bg-paper text-slate antialiased">
-    <!-- Strip above the header -->
-    <div class="bg-slate text-steel-light text-xs sm:text-sm">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-1 py-2 text-center">
-        <span class="font-semibold text-brand-light">Based in South Croydon</span>
-        <span class="hidden sm:inline text-steel">|</span>
-        <span>Nothing charged for coming to look</span>
-        <span class="hidden sm:inline text-steel">|</span>
-        <span class="hidden sm:inline">Repair first, replace last</span>
-        <span class="hidden sm:inline text-steel">|</span>
-        <span>{business.workmanshipGuaranteeYears} year written guarantee</span>
-      </div>
-    </div>
-
-    <header class="sticky top-0 z-50 bg-ink border-b border-steel">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between py-2">
-          <a href="/" class="flex items-center" aria-label={`${business.name} home`}>
-            <img
-              src="/images/roof-repairs-croydon-logo.svg"
-              alt={`${business.name} logo`}
-              class="h-12 sm:h-14 w-auto"
-              width="320"
-              height="72"
-            />
+    <a href="#content" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[60] focus:bg-white focus:px-4 focus:py-2">Skip to content</a>
+    <header class="sticky top-0 z-50 border-t-4 border-brand bg-white/95 backdrop-blur border-b border-ink/10">
+      <div class="wrap">
+        <div class="flex items-center gap-6 py-3">
+          <a href="/" class="flex-none" aria-label={`${business.name} home`}>
+            <img src="/images/roof-repairs-croydon-logo-on-light.svg" alt={`${business.name} logo`} class="h-11 sm:h-12 w-auto" width="320" height="72" />
           </a>
-          <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-steel-light" aria-label="Main">
-            <a href="/" class="hover:text-brand-light">Home</a>
-            <div class="relative" id="services-menu">
-              <button
-                id="services-btn"
-                type="button"
-                class="flex items-center gap-1 hover:text-brand-light"
-                aria-haspopup="true"
-                aria-expanded="false"
-              >
-                Services
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4 transition-transform" id="services-chevron" aria-hidden="true">
-                  <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/>
-                </svg>
+          <nav class="hidden lg:flex flex-1 justify-center items-center gap-7 text-[0.95rem] font-semibold text-ink" aria-label="Main">
+            <a href="/" class="hover:text-brand-dark">Home</a>
+            <div class="relative" id="svc-menu">
+              <button id="svc-toggle" type="button" class="flex items-center gap-1 hover:text-brand-dark" aria-haspopup="true" aria-expanded="false" aria-controls="svc-list">
+                Repairs
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4 transition-transform" id="svc-caret" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd"/></svg>
               </button>
-              <div
-                id="services-dropdown"
-                class="absolute left-0 top-full mt-2 hidden w-72 rounded-lg border border-steel bg-slate py-1 shadow-xl z-50"
-              >
+              <ul id="svc-list" class="absolute left-1/2 top-full mt-3 hidden w-64 -translate-x-1/2 border-t-2 border-brand bg-white py-2 shadow-lg">
                 {serviceLinks.map((s) => (
-                  <a href={s.slug} class="block px-4 py-2 text-steel-light hover:bg-steel hover:text-brand-light">{s.name}</a>
+                  <li><a href={s.slug} class="block px-5 py-2 text-ink hover:bg-paper hover:text-brand-dark">{s.name}</a></li>
                 ))}
-              </div>
+              </ul>
             </div>
-            <a href="/common-roof-problems" class="hover:text-brand-light">Roof Problems</a>
-            <a href="/roof-repair-cost" class="hover:text-brand-light">Cost</a>
-            <a href="/blog" class="hover:text-brand-light">Blog</a>
-            <a href="/contact" class="hover:text-brand-light">Contact</a>
+            <a href="/common-roof-problems" class="hover:text-brand-dark">Roof Problems</a>
+            <a href="/roof-repair-cost" class="hover:text-brand-dark">Cost</a>
+            <a href="/blog" class="hover:text-brand-dark">Blog</a>
+            <a href="/contact" class="hover:text-brand-dark">Contact</a>
           </nav>
-          <div class="flex items-center gap-2">
-            <a
-              href={business.phoneHref}
-              class="hidden sm:inline-flex items-center rounded-md bg-brand px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-brand-light hover:text-ink"
-            >
-              Call {business.phone}
+          <div class="ml-auto lg:ml-0 flex items-center gap-2">
+            <a href={business.phoneHref} class="hidden sm:inline-flex btn-clay !px-4 !py-2 text-sm">Call {business.phone}</a>
+            <a href={business.phoneHref} aria-label={`Call ${business.phone}`} class="sm:hidden grid h-10 w-10 place-items-center bg-brand text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true"><path d="M2.25 6.75c0-1.012.674-1.9 1.652-2.18l3.46-.987a1.875 1.875 0 0 1 2.218 1.073l1.385 3.115a1.875 1.875 0 0 1-.46 2.156l-1.4 1.234c-.184.16-.245.42-.13.642a11.485 11.485 0 0 0 5.16 5.16c.223.115.483.054.642-.13l1.234-1.4a1.875 1.875 0 0 1 2.156-.46l3.115 1.385a1.875 1.875 0 0 1 1.073 2.218l-.987 3.46A2.25 2.25 0 0 1 17.25 21.75H16.5C8.835 21.75 2.25 15.165 2.25 7.5v-.75Z" /></svg>
             </a>
-            <a
-              href={business.phoneHref}
-              aria-label={`Call ${business.phone}`}
-              class="sm:hidden inline-flex items-center justify-center rounded-md bg-brand p-2 text-white shadow-sm hover:bg-brand-light"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                <path d="M2.25 6.75c0-1.012.674-1.9 1.652-2.18l3.46-.987a1.875 1.875 0 0 1 2.218 1.073l1.385 3.115a1.875 1.875 0 0 1-.46 2.156l-1.4 1.234c-.184.16-.245.42-.13.642a11.485 11.485 0 0 0 5.16 5.16c.223.115.483.054.642-.13l1.234-1.4a1.875 1.875 0 0 1 2.156-.46l3.115 1.385a1.875 1.875 0 0 1 1.073 2.218l-.987 3.46A2.25 2.25 0 0 1 17.25 21.75H16.5C8.835 21.75 2.25 15.165 2.25 7.5v-.75Z" />
-              </svg>
-            </a>
-            <button
-              id="mobile-menu-button"
-              type="button"
-              class="lg:hidden inline-flex items-center justify-center rounded-md p-2 text-steel-light hover:bg-steel"
-              aria-label="Toggle navigation"
-              aria-expanded="false"
-              aria-controls="mobile-menu"
-            >
-              <svg id="mobile-menu-icon-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
-              </svg>
-              <svg id="mobile-menu-icon-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden h-6 w-6" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-              </svg>
+            <button id="site-menu-toggle" type="button" class="lg:hidden grid h-10 w-10 place-items-center border-2 border-ink text-ink" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu">
+              <svg id="site-menu-open" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true"><path stroke-linecap="square" d="M4 7h16M4 12h16M4 17h10" /></svg>
+              <svg id="site-menu-close" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden h-5 w-5" aria-hidden="true"><path stroke-linecap="square" d="M6 18 18 6M6 6l12 12" /></svg>
             </button>
           </div>
         </div>
-
-        <nav id="mobile-menu" class="hidden lg:hidden flex-col gap-1 pb-4 text-sm font-semibold text-steel-light" aria-label="Mobile">
-          <a href="/" class="rounded-md px-3 py-2 hover:bg-steel hover:text-brand-light">Home</a>
+        <p class="hidden md:flex gap-x-5 border-t border-ink/10 py-1.5 text-xs text-slate/70">
+          <span class="font-semibold text-brand-dark">Based in South Croydon</span>
+          <span>Nothing charged for coming to look</span>
+          <span>Repair first, replace last</span>
+          <span>{business.workmanshipGuaranteeYears} year written guarantee</span>
+        </p>
+        <nav id="site-menu" class="hidden lg:hidden flex-col border-t border-ink/10 py-3 text-base font-semibold text-ink" aria-label="Mobile">
+          <a href="/" class="py-2 hover:text-brand-dark">Home</a>
           {serviceLinks.map((s) => (
-            <a href={s.slug} class="rounded-md px-3 py-2 hover:bg-steel hover:text-brand-light">{s.name}</a>
+            <a href={s.slug} class="py-2 pl-4 border-l-2 border-ink/10 hover:border-brand hover:text-brand-dark">{s.name}</a>
           ))}
-          <a href="/common-roof-problems" class="rounded-md px-3 py-2 hover:bg-steel hover:text-brand-light">Common Roof Problems</a>
-          <a href="/roof-repair-cost" class="rounded-md px-3 py-2 hover:bg-steel hover:text-brand-light">Roof Repair Cost</a>
-          <a href="/blog" class="rounded-md px-3 py-2 hover:bg-steel hover:text-brand-light">Blog</a>
-          <a href="/contact" class="rounded-md px-3 py-2 hover:bg-steel hover:text-brand-light">Contact</a>
+          <a href="/common-roof-problems" class="py-2 hover:text-brand-dark">Common Roof Problems</a>
+          <a href="/roof-repair-cost" class="py-2 hover:text-brand-dark">Roof Repair Cost</a>
+          <a href="/blog" class="py-2 hover:text-brand-dark">Blog</a>
+          <a href="/contact" class="py-2 hover:text-brand-dark">Contact</a>
         </nav>
       </div>
     </header>
 
     <script>
-      const menuButton = document.getElementById("mobile-menu-button");
-      const mobileMenu = document.getElementById("mobile-menu");
-      const iconOpen = document.getElementById("mobile-menu-icon-open");
-      const iconClose = document.getElementById("mobile-menu-icon-close");
-
-      menuButton?.addEventListener("click", () => {
-        const isHidden = mobileMenu?.classList.toggle("hidden");
-        mobileMenu?.classList.toggle("flex", !isHidden);
-        iconOpen?.classList.toggle("hidden");
-        iconClose?.classList.toggle("hidden");
-        menuButton.setAttribute("aria-expanded", isHidden ? "false" : "true");
+      const toggle = document.getElementById("site-menu-toggle");
+      const menu = document.getElementById("site-menu");
+      toggle?.addEventListener("click", () => {
+        const closed = menu?.classList.toggle("hidden");
+        menu?.classList.toggle("flex", !closed);
+        document.getElementById("site-menu-open")?.classList.toggle("hidden");
+        document.getElementById("site-menu-close")?.classList.toggle("hidden");
+        toggle.setAttribute("aria-expanded", closed ? "false" : "true");
       });
 
-      const servicesBtn = document.getElementById("services-btn");
-      const servicesDd = document.getElementById("services-dropdown");
-      const servicesChev = document.getElementById("services-chevron");
-      servicesBtn?.addEventListener("click", (e) => {
+      const svcToggle = document.getElementById("svc-toggle");
+      const svcList = document.getElementById("svc-list");
+      const svcCaret = document.getElementById("svc-caret");
+      svcToggle?.addEventListener("click", (e) => {
         e.stopPropagation();
-        const isHidden = servicesDd?.classList.toggle("hidden");
-        servicesChev?.classList.toggle("rotate-180");
-        servicesBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        const closed = svcList?.classList.toggle("hidden");
+        svcCaret?.classList.toggle("rotate-180");
+        svcToggle.setAttribute("aria-expanded", closed ? "false" : "true");
       });
       document.addEventListener("click", () => {
-        servicesDd?.classList.add("hidden");
-        servicesChev?.classList.remove("rotate-180");
-        servicesBtn?.setAttribute("aria-expanded", "false");
+        svcList?.classList.add("hidden");
+        svcCaret?.classList.remove("rotate-180");
+        svcToggle?.setAttribute("aria-expanded", "false");
       });
     </script>
 
-    <main>
+    <main id="content">
       <slot />
     </main>
 
-    <footer class="bg-ink border-t border-steel text-steel-light">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 grid gap-10 md:grid-cols-3">
-        <div>
-          <img
-            src="/images/roof-repairs-croydon-logo.svg"
-            alt={`${business.name} logo`}
-            class="h-14 w-auto mb-4"
-            width="320"
-            height="72"
-          />
-          <p class="text-sm text-steel-light/70">
+    <footer class="bg-ink text-steel-light">
+      <div class="wrap grid gap-10 py-14 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <img src="/images/roof-repairs-croydon-logo.svg" alt={`${business.name} logo`} class="h-12 w-auto" width="320" height="72" />
+          <p class="mt-5 max-w-md text-sm leading-relaxed text-steel-light/75">
             Roof repairs across Croydon and the CR postcodes. Leaks traced to where the water is
             actually getting in, slipped slates and tiles, wind damage, flat roofs, chimney work,
             guttering and roofline. A {business.workmanshipGuaranteeYears} year written guarantee on
             the work, and no interest at all in selling you a roof you do not need.
           </p>
+          <p class="mt-6 text-2xl font-bold text-white"><a href={business.phoneHref} class="hover:text-brand-light">{business.phone}</a></p>
+          <p class="mt-1 text-sm"><a href={`mailto:${business.email}`} class="break-all text-steel-light/75 hover:text-brand-light">{business.email}</a></p>
+          {hasAddress && (
+            <p class="mt-1 text-sm text-steel-light/75">{business.address.street}, {business.address.locality}, {business.address.postcode}</p>
+          )}
+          <p class="mt-1 text-sm text-steel-light/75">{business.serviceAreaLabel}</p>
           {business.socials.length > 0 && (
-            <ul class="mt-5 flex items-center gap-3">
+            <ul class="mt-5 flex items-center gap-4">
               {business.socials.map((s) => (
                 <li>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer me"
-                    aria-label={`${business.name} on ${s.name}`}
-                    title={s.name}
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-steel text-steel-light/70 transition hover:border-brand hover:text-brand-light"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true">
-                      <path d={socialIcons[s.name] ?? socialIcons.Fallback} />
-                    </svg>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer me" aria-label={`${business.name} on ${s.name}`} title={s.name} class="text-steel-light/70 hover:text-brand-light">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5" aria-hidden="true"><path d={socialIcons[s.name] ?? socialIcons.Fallback} /></svg>
                   </a>
                 </li>
               ))}
             </ul>
           )}
         </div>
-        <div>
-          <h3 class="text-sm font-semibold text-white uppercase tracking-wide mb-3">Contact</h3>
-          <ul class="space-y-2 text-sm text-steel-light/70">
-            <li><a href={business.phoneHref} class="hover:text-brand-light">{business.phone}</a></li>
-            <li><a href={`mailto:${business.email}`} class="hover:text-brand-light break-all">{business.email}</a></li>
-            {hasAddress && (
-              <li>{business.address.street}, {business.address.locality}, {business.address.postcode}</li>
-            )}
-            <li>{business.serviceAreaLabel}</li>
-          </ul>
-          <h3 class="text-sm font-semibold text-white uppercase tracking-wide mt-6 mb-3">Where We Work</h3>
-          <ul class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm text-steel-light/70">
-            <li><a href="/" class="hover:text-brand-light">Croydon</a></li>
-            {locations.map((l) => (
-              <li><a href={`/${l.slug}`} class="hover:text-brand-light">{l.name}</a></li>
+        <div class="md:col-span-3">
+          <h3 class="border-b border-steel pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Repairs</h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            {serviceLinks.map((s) => (
+              <li><a href={s.slug} class="text-steel-light/75 hover:text-brand-light">{s.name}</a></li>
             ))}
+            <li><a href="/common-roof-problems" class="text-steel-light/75 hover:text-brand-light">Common Roof Problems</a></li>
+            <li><a href="/roof-repair-cost" class="text-steel-light/75 hover:text-brand-light">Roof Repair Cost</a></li>
+            <li><a href="/blog" class="text-steel-light/75 hover:text-brand-light">Blog</a></li>
           </ul>
         </div>
-        <div>
-          <h3 class="text-sm font-semibold text-white uppercase tracking-wide mb-3">Services</h3>
-          <ul class="space-y-2 text-sm text-steel-light/70">
-            {serviceLinks.map((s) => (
-              <li><a href={s.slug} class="hover:text-brand-light">{s.name}</a></li>
+        <div class="md:col-span-4">
+          <h3 class="border-b border-steel pb-2 text-xs font-semibold uppercase tracking-[0.2em] text-white">Where We Work</h3>
+          <ul class="mt-4 columns-2 gap-6 text-sm [&>li]:mb-2">
+            <li><a href="/" class="text-steel-light/75 hover:text-brand-light">Croydon</a></li>
+            {locations.map((l) => (
+              <li><a href={`/${l.slug}`} class="text-steel-light/75 hover:text-brand-light">{l.name}</a></li>
             ))}
-            <li><a href="/common-roof-problems" class="hover:text-brand-light">Common Roof Problems</a></li>
-            <li><a href="/roof-repair-cost" class="hover:text-brand-light">Roof Repair Cost</a></li>
-            <li><a href="/blog" class="hover:text-brand-light">Blog</a></li>
           </ul>
         </div>
       </div>
-      <div class="border-t border-steel py-6 text-center text-xs text-steel-light/60 px-4 space-y-2 max-w-4xl mx-auto">
-        <p>
-          Your roof is surveyed, priced and repaired by an independent roofing company. The <a href="/terms-and-conditions" class="hover:text-brand-light hover:underline">terms and conditions</a> say who they are and how it works.
-        </p>
-        <p class="pt-2 text-steel-light/50">
-          &copy; {year} {business.name}. All rights reserved.
-          <span class="mx-2">·</span>
-          <a href="/privacy-policy" class="hover:text-steel-light hover:underline">Privacy Policy</a>
-          <span class="mx-2">·</span>
-          <a href="/terms-and-conditions" class="hover:text-steel-light hover:underline">Terms &amp; Conditions</a>
-        </p>
+      <div class="border-t border-steel">
+        <div class="wrap flex flex-col gap-2 py-6 text-xs text-steel-light/60 md:flex-row md:justify-between">
+          <p class="max-w-xl">
+            Your roof is surveyed, priced and repaired by an independent roofing company. The <a href="/terms-and-conditions" class="underline hover:text-brand-light">terms and conditions</a> say who they are and how it works.
+          </p>
+          <p>
+            &copy; {year} {business.name}. All rights reserved.
+            <span class="mx-2">/</span>
+            <a href="/privacy-policy" class="hover:text-steel-light hover:underline">Privacy Policy</a>
+            <span class="mx-2">/</span>
+            <a href="/terms-and-conditions" class="hover:text-steel-light hover:underline">Terms &amp; Conditions</a>
+          </p>
+        </div>
       </div>
     </footer>
   </body>

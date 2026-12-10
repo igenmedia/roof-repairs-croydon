@@ -20,6 +20,12 @@ const page: LocationPageData = {
     publicId: "roof-repairs-croydon/loc/norbury-interwar-semis-clay-plain-tiles",
     alt: "Black and white aerial view of rows of semi-detached houses and their hipped roofs",
   },
+  guide: {
+    before: "Just over the line in Pollards Hill, Mitcham or Morden? Our ",
+    label: "2026 guide to roofers in Mitcham and Morden",
+    href: "/blog/roofers-mitcham-morden-st-helier-merton",
+    after: " sets out prices for St Helier and interwar roofs and when Merton Council has to be asked.",
+  },
   featured: [
     {
       name: "Roof Replacement",

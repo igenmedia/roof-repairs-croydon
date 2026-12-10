@@ -74,7 +74,7 @@ Many Morden semis were re-roofed in concrete interlocking tiles in the 1970s and
 
 The older terraces near the town centre and the flat-roofed council housing, for different reasons. Mitcham is far more mixed than Morden. You'll find Victorian and Edwardian terraces with slate roofs and chimney stacks, interwar semis, postwar council estates at places like Phipps Bridge and Pollards Hill, and plenty of modern infill.
 
-<img src="/images/blog/victorian-slate-terrace-chimney-pots-mitcham-roofs.webp" alt="Row of stone-built terraced houses with grey slate roofs and red chimney pots along a street" width="800" height="534" loading="lazy" />
+<img src="/images/blog/victorian-slate-terrace-chimney-pots-mitcham-roofs.webp" alt="Red brick chimney stacks with pots and TV aerials above a row of terraced cottages with slate roofs and rooflights" width="800" height="534" loading="lazy" />
 
 On the older slate terraces, the usual faults are:
 

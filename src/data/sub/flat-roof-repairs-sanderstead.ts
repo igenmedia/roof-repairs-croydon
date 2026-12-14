@@ -150,6 +150,12 @@ const page: SubPageData = {
       },
     ],
   },
+  guide: {
+    before: "Weighing up a patch against a new covering? Our ",
+    label: "2026 guide to flat roof repairs in Sanderstead, Selsdon and Purley",
+    href: "/blog/flat-roof-repairs-sanderstead-selsdon-purley-patch-or-replace",
+    after: " compares felt, EPDM and GRP and puts prices on each option.",
+  },
   crossLink: {
     h: "Check what sits above the flat roof",
     before:

@@ -150,6 +150,12 @@ const page: SubPageData = {
       },
     ],
   },
+  guide: {
+    before: "If the leak is on a dormer or a back extension up a steep plot, our ",
+    label: "guide to patching or replacing flat roofs in Purley and its neighbours",
+    href: "/blog/flat-roof-repairs-sanderstead-selsdon-purley-patch-or-replace",
+    after: " explains where access adds to the bill and when Croydon Council needs to be told.",
+  },
   crossLink: {
     h: "Lead and stacks often go together",
     before:

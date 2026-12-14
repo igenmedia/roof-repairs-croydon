@@ -63,6 +63,8 @@ export interface SubPageData {
   };
   /** In-text link to the same town's other sub-page. */
   crossLink: { h: string; before: string; anchor: string; after: string };
+  /** Optional in-text link to the blog guide that goes deepest on this page's topic. */
+  guide?: { before: string; label: string; href: string; after: string };
   cost: {
     h: string;
     intro: string;

@@ -158,6 +158,9 @@ const serviceSchema = {
               <h2 class="mt-3 heading-xl">{data.local.h}</h2>
               <p class="mt-6 body-copy">{data.local.p1}</p>
               <p class="mt-4 body-copy">{data.local.p2}</p>
+              {data.guide && (
+                <p class="mt-4 body-copy">{data.guide.before}<a href={data.guide.href} class="link-clay">{data.guide.label}</a>{data.guide.after}</p>
+              )}
             </div>
           </div>
         </section>

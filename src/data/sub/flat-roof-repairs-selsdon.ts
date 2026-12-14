@@ -150,6 +150,12 @@ const page: SubPageData = {
       },
     ],
   },
+  guide: {
+    before: "Not sure whether your extension or garage roof is still worth mending? The ",
+    label: "patch-or-replace guide for Sanderstead, Selsdon and Purley flat roofs",
+    href: "/blog/flat-roof-repairs-sanderstead-selsdon-purley-patch-or-replace",
+    after: " lists the warning signs and what each route costs this year.",
+  },
   crossLink: {
     h: "Chimneys on the same houses",
     before:

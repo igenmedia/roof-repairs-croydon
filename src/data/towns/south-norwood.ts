@@ -20,6 +20,12 @@ const page: LocationPageData = {
     publicId: "roof-repairs-croydon/loc/south-norwood-back-additions-shared-valley-gutter",
     alt: "Victorian slate roofs, dormers and chimney stacks seen against the sky",
   },
+  guide: {
+    before: "Just over the Bromley line in Penge, Elmers End or Beckenham? Our ",
+    label: "2026 guide to roofers in Beckenham, Penge and Elmers End",
+    href: "/blog/roofers-beckenham-penge-elmers-end-bromley",
+    after: " covers re-roof prices by house type and the Bromley conservation area rules.",
+  },
   featured: [
     {
       name: "Roof Leak Repairs",

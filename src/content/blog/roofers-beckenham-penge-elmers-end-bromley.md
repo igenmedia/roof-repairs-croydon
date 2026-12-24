@@ -116,7 +116,7 @@ Before you agree a spec, look your address up on <a href="https://www.bromley.go
 
 Once you replace more than half the roof's covering, or more than a quarter of the whole outside of the house, it counts as renovating a thermal element. The roof should then be insulated to current standards where that's practical, and the work signed off.
 
-<img src="/images/blog/loft-foil-insulation-roof-window-building-regs-bromley.webp" alt="Loft space with foil-faced insulation between the rafters, a roof window and timber struts" width="800" height="600" loading="lazy" />
+<img src="/images/blog/loft-foil-insulation-roof-window-building-regs-bromley.webp" alt="Loft room with white sloping ceilings, exposed timber beams, glazing at the ridge and a small window in the end wall" width="800" height="600" loading="lazy" />
 
 Under <a href="https://www.gov.uk/government/publications/conservation-of-fuel-and-power-approved-document-l" target="_blank" rel="noopener noreferrer">Approved Document L (2021 edition)</a>, a renovated pitched roof should reach a U-value of 0.16 W/m²K. A new roof window should hit 1.4 W/m²K. "Practical" has a test behind it: the upgrade has to make technical sense and pay for itself within about 15 years. That's why a loft that's already well insulated at ceiling level often needs very little extra.
 
@@ -167,7 +167,7 @@ A sensible middle option on a big Beckenham house is to do one slope at a time. 
 
 Get three written, itemised quotes, and choose the roofer who explains your roof back to you, not the one who knocked on the door that morning.
 
-<img src="/images/blog/chimney-on-clay-tile-roof-choosing-roofer-beckenham.webp" alt="Rendered chimney with a terracotta pot rising from a weathered clay tile roof against a clear blue sky" width="800" height="450" loading="lazy" />
+<img src="/images/blog/chimney-on-clay-tile-roof-choosing-roofer-beckenham.webp" alt="Row of bay-fronted houses with tiled roofs, gables and chimneys facing a park, with the London skyline behind" width="800" height="450" loading="lazy" />
 
 What to check before you sign:
 

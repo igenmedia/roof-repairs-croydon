@@ -1269,6 +1269,11 @@ export const services: ServiceData[] = [
       "This is the largest thing most people ever spend on the outside of their house, and it is the job with the widest gap between what is necessary and what is sold. So the starting position here is scepticism. A roof needs replacing when the fixings have failed across the whole slope, when the timber below has gone, or when you have already paid for the same repair three times. Not because it looks tired from the pavement.",
     insight:
       "For every roof we survey that genuinely needs replacing, several more turn out to have a decade or more left in them and to need a day's work instead.",
+    relatedGuide: {
+      lead: "Over the border in Surrey?",
+      href: "/blog/roofers-epsom-ewell-banstead-tiled-roofs",
+      text: "Read what a clay or concrete re-roof costs in Epsom, Ewell and Banstead, and which streets need permission",
+    },
     symptoms: [
       {
         sign: "Slates sliding off with no wind and no obvious damage",

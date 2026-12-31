@@ -112,7 +112,7 @@ All three districts are in the London Borough of Croydon, so Croydon Council han
 - The Addiscombe College Estate, Bingham Road, Upper Shirley Road and Bishops Walk are local heritage areas. The <a href="https://www.croydon.gov.uk/planning-and-regeneration/planning-policy/conservation-and-heritage/local-heritage-areas" target="_blank" rel="noopener noreferrer">council's local heritage areas page</a> says they add no extra consents and leave permitted development rights alone. The label only counts once you put in a planning application.
 - On every other street in the three districts, like-for-like re-roofing and repairs need no planning application.
 
-Two rules apply on every street. Re-covering more than a quarter of a roof counts as renovation under building regulations, so it needs sign-off and usually an insulation upgrade. Flats and maisonettes have no permitted development rights for roof alterations, which matters on Addiscombe's converted villas.
+Two rules apply on every street. Re-covering more than half of a roof counts as renovation under building regulations, so it needs sign-off and usually an insulation upgrade. Flats and maisonettes have no permitted development rights for roof alterations, which matters on Addiscombe's converted villas.
 
 ## Rough 2026 prices for roof work in Addiscombe, Shirley and Park Hill
 

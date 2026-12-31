@@ -15,7 +15,7 @@ faqs:
   - question: "Will a breathable membrane stop loft condensation on its own?"
     answer: "Not always. A vapour-permeable membrane lets moisture escape far more easily than old bitumen felt, but BS 5250 still expects most cold lofts to have air moving through them unless the ceiling below is properly sealed. On a typical Croydon house with an open loft hatch, downlights and pipe holes, the ceiling is not sealed, so eaves ventilation is still worth having even under a new membrane."
   - question: "Do I need building control approval to fix loft ventilation in Croydon?"
-    answer: "Fitting tile or slate vents, clearing blocked eaves and re-routing a fan duct to the outside are not normally notifiable on their own. Re-roofing more than about a quarter of the roof usually is, and so is any loft conversion. If the condensation is in a converted loft, the original building control completion certificate is the first document to find."
+    answer: "Fitting tile or slate vents, clearing blocked eaves and re-routing a fan duct to the outside are not normally notifiable on their own. Re-roofing more than half the roof usually is, and so is any loft conversion. If the condensation is in a converted loft, the original building control completion certificate is the first document to find."
   - question: "Can loft condensation damage the roof itself?"
     answer: "Yes, given time. Wet insulation loses much of its value, mould grows on the timber, and years of damp soften battens and rust the nails that hold the slates or tiles. On older Croydon roofs where the nails are already near the end of their life, persistent condensation can bring forward the day the roof needs stripping."
 ---

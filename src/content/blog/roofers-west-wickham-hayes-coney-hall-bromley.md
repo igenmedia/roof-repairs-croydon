@@ -53,7 +53,7 @@ Where Bromley does come in:
 - Conservation areas - Bromley has 47 of them, and the national planning data register shows none in West Wickham or Coney Hall. Hayes has two: Hayes Village, designated in 1982 around the old village centre, and Bromley, Hayes and Keston Commons (2000), which covers the common land. Bromley's <a href="https://www.bromley.gov.uk/conservation/conservation-areas-2" target="_blank" rel="noopener noreferrer">conservation areas page</a> has the map if you're not sure where your boundary falls.
 - Article 4 directions - Bromley's roof-related Article 4 directions currently apply in Petts Wood and the Chislehurst Road conservation area, not in these three areas. If you're planning more than a repair, ask the council anyway, because directions do change.
 - Listed buildings - there are a few, mostly around the old village centres. They need listed building consent for work that changes their character, even work that looks like a repair.
-- Building regulations - replacing more than a quarter of a roof's covering usually means bringing the insulation up to current standards. A heavier covering (slate on a roof built for concrete tiles, say) needs the timbers checked. Roofers on a competent person scheme sign this off themselves; everyone else has to go through Bromley's building control.
+- Building regulations - replacing more than half of a roof's covering usually means bringing the insulation up to current standards. A heavier covering (slate on a roof built for concrete tiles, say) needs the timbers checked. Roofers on a competent person scheme sign this off themselves; everyone else has to go through Bromley's building control.
 - Scaffold licences - if any of the scaffold stands on the pavement or road, Bromley needs a temporary highway licence, priced by length, and asks for two working days to process it. Most semis here have front drives, so the scaffold often stays on private land and no licence is needed.
 
 ## What Usually Goes Wrong On A 1930s Semi In BR4 And BR2?
@@ -121,7 +121,7 @@ The extras worth asking about up front:
 - Highway licence - only if the scaffold stands on the pavement, charged by Bromley according to its length
 - Rotten battens or rafter feet - common under 90-year-old eaves, and only visible once the old tiles or fascia come off
 - Matching tiles - reclaimed clay tiles can cost noticeably more than new concrete ones, and finding them takes time
-- Insulation upgrade - triggered when more than a quarter of the roof is re-covered
+- Insulation upgrade - triggered when more than half the roof is re-covered
 - Asbestos - some later garage roofs, porch canopies and soffit boards contain asbestos cement, which needs safe removal and adds to the bill
 - VAT - a VAT-registered roofer adds 20%, so check it's in the total you're comparing
 

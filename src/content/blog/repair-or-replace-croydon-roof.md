@@ -63,7 +63,7 @@ If a full replacement is genuinely on the table, it brings something with it tha
 
 <img src="/images/roof-repairs-croydon-blog-loft-insulation-roof-space-croydon-w900.webp" alt="Roof space and loft interior in a Croydon house" width="900" height="600" loading="lazy" />
 
-Renewing more than about a quarter of a roof's area is normally notifiable work, because a roof counts as a thermal element under <a href="https://www.gov.uk/government/publications/conservation-of-fuel-and-power-approved-document-l" target="_blank" rel="noopener noreferrer">Approved Document L</a>. In practice that means insulation and ventilation get brought up to current standards as part of the job whether you were planning it or not.
+Renewing more than half of a roof's area is normally notifiable work, because a roof counts as a thermal element under <a href="https://www.gov.uk/government/publications/conservation-of-fuel-and-power-approved-document-l" target="_blank" rel="noopener noreferrer">Approved Document L</a>. In practice that means insulation and ventilation get brought up to current standards as part of the job whether you were planning it or not.
 
 The ventilation half of that is more valuable than people expect. A great many Croydon lofts have condensation problems caused by eaves ventilation being sealed up when uPVC soffits were fitted in the 1990s and 2000s, and that gets mistaken for a leak constantly. A replacement designed with proper airflow at the eaves and the ridge solves a problem the old roof had for years. Our page on [fascias and soffits](/fascias-and-soffits) explains why that airflow matters.
 

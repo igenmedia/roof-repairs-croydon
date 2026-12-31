@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Do I need planning permission to re-cover a flat roof in Coulsdon?",
       answer:
-        "Usually not. Coulsdon is in the London Borough of Croydon, despite the Surrey feel, and re-covering a flat roof like for like does not need an application. Bradmore Green in Old Coulsdon is a conservation area, so if you want to change how a roof looks there, speak to Croydon Council first. If more than a quarter of a roof is being renewed, building regulations may require the insulation to be brought up to current standards, and we will tell you if that applies.",
+        "Usually not. Coulsdon is in the London Borough of Croydon, despite the Surrey feel, and re-covering a flat roof like for like does not need an application. Bradmore Green in Old Coulsdon is a conservation area, so if you want to change how a roof looks there, speak to Croydon Council first. If more than half of a roof is being renewed, building regulations may require the insulation to be brought up to current standards, and we will tell you if that applies.",
     },
     {
       question: "Why does the flat roof over my bay window leak?",

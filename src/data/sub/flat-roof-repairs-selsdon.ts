@@ -197,7 +197,7 @@ const page: SubPageData = {
     {
       question: "Does Croydon Council need to approve a flat roof re-cover in Selsdon or Forestdale?",
       answer:
-        "Selsdon and Forestdale both sit within the London Borough of Croydon, whose council handles planning and building control. Forestdale was planned as an estate in the late 1960s and 1970s and is not a conservation area, so a like-for-like flat roof repair there doesn't need an application. The same generally goes for re-covering in a similar material on the older Selsdon streets. A change in appearance is different, so check with the council before switching to something that looks noticeably unlike the old roof. On bigger jobs, building regulations come in: replacing over a quarter of the roof can bring in Approved Document L, which may mean adding insulation.",
+        "Selsdon and Forestdale both sit within the London Borough of Croydon, whose council handles planning and building control. Forestdale was planned as an estate in the late 1960s and 1970s and is not a conservation area, so a like-for-like flat roof repair there doesn't need an application. The same generally goes for re-covering in a similar material on the older Selsdon streets. A change in appearance is different, so check with the council before switching to something that looks noticeably unlike the old roof. On bigger jobs, building regulations come in: replacing over half the roof can bring in Approved Document L, which may mean adding insulation.",
     },
     {
       question: "How do trees affect a flat roof?",

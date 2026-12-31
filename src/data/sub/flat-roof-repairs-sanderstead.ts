@@ -197,7 +197,7 @@ const page: SubPageData = {
     {
       question: "Does a new flat roof covering in Sanderstead need planning permission?",
       answer:
-        "Sanderstead is Croydon Council territory, for planning and for building control. Renewing a flat roof covering in matching materials doesn't usually call for an application. Take more care in Sanderstead Village, the old centre around All Saints Church. The council started assessing it for conservation area status in late 2025, so if the new roof would look different, ring the planning team and ask where that review has got to. Building control is a separate question. Replace more than 25 per cent of the roof area and Approved Document L may mean upgrading the insulation as part of the job.",
+        "Sanderstead is Croydon Council territory, for planning and for building control. Renewing a flat roof covering in matching materials doesn't usually call for an application. Take more care in Sanderstead Village, the old centre around All Saints Church. The council started assessing it for conservation area status in late 2025, so if the new roof would look different, ring the planning team and ask where that review has got to. Building control is a separate question. Replace more than 50 per cent of the roof area and Approved Document L may mean upgrading the insulation as part of the job.",
     },
     {
       question: "Why do flat roofs fail at the edges on high ground?",

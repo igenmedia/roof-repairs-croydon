@@ -196,7 +196,7 @@ const page: SubPageData = {
     {
       question: "Do I need permission to re-cover a flat roof on the Webb Estate?",
       answer:
-        "Like-for-like re-covering generally needs no planning permission. Purley comes under the London Borough of Croydon, and the Webb Estate and Upper Woodcote Village are both conservation areas, designated in 1983 and 1973, where roof work is looked at much more closely than on a similar house outside them. Swapping lead for a modern membrane on a dormer or bay that can be seen, or raising the height of the roof, is worth raising with Croydon Council first. If more than a quarter of the roof is being renewed, building regulations under Approved Document L usually require the insulation to be upgraded too.",
+        "Like-for-like re-covering generally needs no planning permission. Purley comes under the London Borough of Croydon, and the Webb Estate and Upper Woodcote Village are both conservation areas, designated in 1983 and 1973, where roof work is looked at much more closely than on a similar house outside them. Swapping lead for a modern membrane on a dormer or bay that can be seen, or raising the height of the roof, is worth raising with Croydon Council first. If more than half the roof is being renewed, building regulations under Approved Document L usually require the insulation to be upgraded too.",
     },
     {
       question: "Why do flat roofs under trees in Purley fail sooner?",

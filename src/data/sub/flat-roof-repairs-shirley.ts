@@ -167,7 +167,7 @@ const page: SubPageData = {
     {
       question: "Will Croydon Council need to approve a new covering on my Shirley flat roof?",
       answer:
-        "Not for like-for-like re-covering. Shirley is in the London Borough of Croydon, and putting a new covering on an existing flat roof generally needs no planning application. Renew more than 25% of the roof, though, and building regulations may kick in, normally over insulation levels. The thing to check in Shirley is the trees. Many residential roads have protected trees, and those can affect where a scaffold or tower can stand. Cutting back a protected tree needs the council's consent. Shirley Windmill is listed, but that only affects the mill.",
+        "Not for like-for-like re-covering. Shirley is in the London Borough of Croydon, and putting a new covering on an existing flat roof generally needs no planning application. Renew more than 50% of the roof, though, and building regulations may kick in, normally over insulation levels. The thing to check in Shirley is the trees. Many residential roads have protected trees, and those can affect where a scaffold or tower can stand. Cutting back a protected tree needs the council's consent. Shirley Windmill is listed, but that only affects the mill.",
     },
     {
       question: "Why does my extension roof keep growing moss?",

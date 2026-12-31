@@ -125,7 +125,7 @@ const page: SubPageData = {
       { label: "Disruption", pro: "A few hours to a day", alt: "Back of the house busy for days" },
       { label: "Keeps your system", pro: "Yes", alt: "Your choice of a new one" },
       { label: "Spend", pro: "Smaller bill", alt: "Bigger bill, new clock" },
-      { label: "Building regs", pro: "Not usually", alt: "Possible above 25% replaced" },
+      { label: "Building regs", pro: "Not usually", alt: "Possible above 50% replaced" },
     ],
   },
   crossLink: {
@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "I live in SW16. Do I apply to Lambeth or Croydon for flat roof work in Norbury?",
       answer:
-        "Croydon. The postcode is the trap: Streatham shares SW16 but sits in Lambeth, while Norbury belongs to the London Borough of Croydon. No permission is generally needed to put the same kind of covering back on a flat roof. Replace more than 25% of it and building regulations may require better insulation. The old LCC cottage estate here has been a Croydon conservation area since 2008, so if you live there, ask Croydon Council before you change the look of a roof.",
+        "Croydon. The postcode is the trap: Streatham shares SW16 but sits in Lambeth, while Norbury belongs to the London Borough of Croydon. No permission is generally needed to put the same kind of covering back on a flat roof. Replace more than 50% of it and building regulations may require better insulation. The old LCC cottage estate here has been a Croydon conservation area since 2008, so if you live there, ask Croydon Council before you change the look of a roof.",
     },
     {
       question: "Why is my Norbury flat roof dirtier than my neighbour's further from the road?",

@@ -1410,7 +1410,7 @@ export const services: ServiceData[] = [
       {
         question: "Do I need building regulations approval?",
         answer:
-          "Renewing more than about a quarter of a roof's area is normally notifiable work under Part L, which in practice means most full replacements. It is dealt with either through building control or under a competent person scheme. The practical effect is usually that insulation and ventilation have to be brought up to current standards as part of the job, which is worth knowing at quote stage rather than discovering later.",
+          "Renewing more than half of a roof's area is normally notifiable work under Part L, which in practice means most full replacements. It is dealt with either through building control or under a competent person scheme. The practical effect is usually that insulation and ventilation have to be brought up to current standards as part of the job, which is worth knowing at quote stage rather than discovering later.",
       },
       {
         question: "Can I stay in the house while it is done?",

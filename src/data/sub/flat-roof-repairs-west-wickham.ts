@@ -125,7 +125,7 @@ const page: SubPageData = {
       { label: "Moss and pooling", pro: "Outlet cleared and reset", alt: "Falls corrected if needed" },
       { label: "Boards", pro: "Odd ones swapped", alt: "All soft boards renewed" },
       { label: "Cost", pro: "Lower", alt: "Higher, with a longer life" },
-      { label: "Building regs", pro: "Not normally", alt: "Possible if over 25% renewed" },
+      { label: "Building regs", pro: "Not normally", alt: "Possible if over 50% renewed" },
     ],
   },
   crossLink: {
@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Who do I ask about planning for a flat roof in West Wickham?",
       answer:
-        "The London Borough of Bromley. Because it sits right next to Shirley and Addington it gets mistaken for Croydon all the time, yet planning decisions and building control here both rest with Bromley. Re-covering a flat roof like for like does not usually need planning permission. If more than a quarter of a roof is renewed, building regulations may require the insulation to meet current standards, and that would go through Bromley's building control.",
+        "The London Borough of Bromley. Because it sits right next to Shirley and Addington it gets mistaken for Croydon all the time, yet planning decisions and building control here both rest with Bromley. Re-covering a flat roof like for like does not usually need planning permission. If more than half of a roof is renewed, building regulations may require the insulation to meet current standards, and that would go through Bromley's building control.",
     },
     {
       question: "Why does moss keep coming back on my flat roof?",

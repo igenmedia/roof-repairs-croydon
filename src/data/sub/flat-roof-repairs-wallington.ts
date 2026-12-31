@@ -125,7 +125,7 @@ const page: SubPageData = {
       { label: "Time on site", pro: "A few hours to a day", alt: "Typically one to three days" },
       { label: "Deck work", pro: "Small sections at most", alt: "Every soft board replaced" },
       { label: "Price", pro: "Lower now", alt: "Higher, but the puddle is gone" },
-      { label: "Building regs", pro: "Rarely involved", alt: "Can apply over 25% renewed" },
+      { label: "Building regs", pro: "Rarely involved", alt: "Can apply over 50% renewed" },
     ],
   },
   crossLink: {
@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Is planning permission needed to re-cover a Wallington flat roof?",
       answer:
-        "For a straight swap of one covering for another on the same roof, almost never. One thing trips people up: Wallington is the London Borough of Sutton, so any planning or building control question goes to Sutton Council, not to Croydon. Inside the Wallington Green conservation area, or one of the Beddington ones, ask Sutton before you change the way a roof looks. Building regulations are a separate matter. Once the renewed area goes past roughly a quarter of the roof, insulation may have to meet today's standard, and we flag that at the survey if it affects you.",
+        "For a straight swap of one covering for another on the same roof, almost never. One thing trips people up: Wallington is the London Borough of Sutton, so any planning or building control question goes to Sutton Council, not to Croydon. Inside the Wallington Green conservation area, or one of the Beddington ones, ask Sutton before you change the way a roof looks. Building regulations are a separate matter. Once the renewed area goes past roughly half the roof, insulation may have to meet today's standard, and we flag that at the survey if it affects you.",
     },
     {
       question: "Why does my flat roof always have a puddle on it?",

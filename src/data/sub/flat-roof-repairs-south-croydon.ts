@@ -191,7 +191,7 @@ const page: SubPageData = {
     {
       question: "Do I need permission to repair a flat roof on The Waldrons?",
       answer:
-        "South Croydon falls under the London Borough of Croydon for planning. Re-covering a flat roof like for like generally needs no permission. The Waldrons is a conservation area, though, so anything that changes how a roof looks, such as a different material on a visible roof or a raised edge, is worth checking with Croydon Council first. The Article 4 direction on numbers 5 to 23 only removes rights over hard surfaces and boundary walls, gates and fences, so it is the conservation area that governs the roof. Separately, if more than a quarter of the roof is being replaced, building regulations under Approved Document L usually expect the insulation to be brought up to current standards.",
+        "South Croydon falls under the London Borough of Croydon for planning. Re-covering a flat roof like for like generally needs no permission. The Waldrons is a conservation area, though, so anything that changes how a roof looks, such as a different material on a visible roof or a raised edge, is worth checking with Croydon Council first. The Article 4 direction on numbers 5 to 23 only removes rights over hard surfaces and boundary walls, gates and fences, so it is the conservation area that governs the roof. Separately, if more than half the roof is being replaced, building regulations under Approved Document L usually expect the insulation to be brought up to current standards.",
     },
     {
       question: "Why does the flat roof under the trees near Croham Hurst keep going green?",

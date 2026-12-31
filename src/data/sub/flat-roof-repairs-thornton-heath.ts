@@ -125,7 +125,7 @@ const page: SubPageData = {
       { label: "Fixes a wandering leak", pro: "Rarely", alt: "Yes, nowhere left for water to travel" },
       { label: "Outlet and fall", pro: "Left as they are", alt: "Reset and checked" },
       { label: "Price", pro: "Lower now", alt: "Higher, then nothing for years" },
-      { label: "Building regs", pro: "Not involved", alt: "Can apply once over 25% is replaced" },
+      { label: "Building regs", pro: "Not involved", alt: "Can apply once over 50% is replaced" },
     ],
   },
   crossLink: {
@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Will Croydon Council want a planning application before my Thornton Heath back roof is re-covered?",
       answer:
-        "No, not for like-for-like re-covering. The council for Thornton Heath is the London Borough of Croydon, and it does not need to approve a straight repair or re-cover. Renew over 25% of the roof area and building regulations can kick in, which usually means adding insulation to current levels. We flag that on the quote if it affects you. Across the whole borough, Croydon uses an Article 4 direction to bring small HMO conversions under planning control. It only bites when the roof job sits inside a wider HMO conversion. A repair on its own is unaffected.",
+        "No, not for like-for-like re-covering. The council for Thornton Heath is the London Borough of Croydon, and it does not need to approve a straight repair or re-cover. Renew over 50% of the roof area and building regulations can kick in, which usually means adding insulation to current levels. We flag that on the quote if it affects you. Across the whole borough, Croydon uses an Article 4 direction to bring small HMO conversions under planning control. It only bites when the roof job sits inside a wider HMO conversion. A repair on its own is unaffected.",
     },
     {
       question: "Why does water from up the hill affect my flat roof?",

@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Does re-covering a flat roof in Warlingham need planning permission?",
       answer:
-        "Generally not, if the new covering replaces the old one like for like. Warlingham is in Surrey and the planning authority is Tandridge District Council, not Croydon. It is also a parished area, so the parish council is consulted when an application does go in, for example if you want to change the roof's shape or add a roof terrace. Building regulations are a separate matter: if more than a quarter of a roof is being renewed, the insulation may need upgrading, and we will tell you if that applies to yours.",
+        "Generally not, if the new covering replaces the old one like for like. Warlingham is in Surrey and the planning authority is Tandridge District Council, not Croydon. It is also a parished area, so the parish council is consulted when an application does go in, for example if you want to change the roof's shape or add a roof terrace. Building regulations are a separate matter: if more than half of a roof is being renewed, the insulation may need upgrading, and we will tell you if that applies to yours.",
     },
     {
       question: "My Warlingham flat roof stays dry in calm rain but leaks in a gale. Why?",

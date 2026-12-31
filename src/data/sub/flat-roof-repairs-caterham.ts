@@ -125,7 +125,7 @@ const page: SubPageData = {
       { label: "Days on site", pro: "Often under one", alt: "One to three, weather allowing" },
       { label: "Deck", pro: "Small patches replaced", alt: "All soft boards renewed" },
       { label: "Spend", pro: "Less now", alt: "More, but a fresh start" },
-      { label: "Building regs", pro: "Seldom", alt: "Possible if over 25% is renewed" },
+      { label: "Building regs", pro: "Seldom", alt: "Possible if over 50% is renewed" },
     ],
   },
   crossLink: {
@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Which council deals with flat roof planning in Caterham?",
       answer:
-        "Tandridge District Council. Get this right before anything else, because the CR3 postcode leads plenty of people to Croydon, and Croydon has no say in Caterham at all. Tandridge works to its own local plan, and Caterham, Chaldon and Whyteleafe also have a neighbourhood plan that has been formally adopted. The district is set to be merged into one of Surrey's new unitary councils, so confirm who is taking applications at the time you need one. Simply re-covering a flat roof as it was rarely needs planning consent. Renew over a quarter of the roof and building regulations can come in, usually over insulation.",
+        "Tandridge District Council. Get this right before anything else, because the CR3 postcode leads plenty of people to Croydon, and Croydon has no say in Caterham at all. Tandridge works to its own local plan, and Caterham, Chaldon and Whyteleafe also have a neighbourhood plan that has been formally adopted. The district is set to be merged into one of Surrey's new unitary councils, so confirm who is taking applications at the time you need one. Simply re-covering a flat roof as it was rarely needs planning consent. Renew over half the roof and building regulations can come in, usually over insulation.",
     },
     {
       question: "Why did the wind lift my flat roof edge when my house is not that exposed?",

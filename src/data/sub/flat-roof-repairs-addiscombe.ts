@@ -167,7 +167,7 @@ const page: SubPageData = {
     {
       question: "Is planning permission needed for flat roof work in Addiscombe's Chatsworth Road conservation area?",
       answer:
-        "For a like-for-like repair, no. Addiscombe falls within the London Borough of Croydon. The Chatsworth Road conservation area has had an Article 4 direction since January 2016, and under it any alteration to the roof of a dwelling house needs planning permission. Repairing in the same material is fine. Changing the covering, for example from lead or felt to rubber or fibreglass, counts as an alteration, so speak to Croydon Council before agreeing to it. Anywhere in Addiscombe, renewing over 25% of a roof can also bring building regulations into play, mainly over insulation.",
+        "For a like-for-like repair, no. Addiscombe falls within the London Borough of Croydon. The Chatsworth Road conservation area has had an Article 4 direction since January 2016, and under it any alteration to the roof of a dwelling house needs planning permission. Repairing in the same material is fine. Changing the covering, for example from lead or felt to rubber or fibreglass, counts as an alteration, so speak to Croydon Council before agreeing to it. Anywhere in Addiscombe, renewing over 50% of a roof can also bring building regulations into play, mainly over insulation.",
     },
     {
       question: "Why does the butterfly roof on my terrace keep blocking?",

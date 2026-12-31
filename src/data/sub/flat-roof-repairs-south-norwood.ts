@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Do I need permission to re-cover a flat roof in South Norwood?",
       answer:
-        "Croydon Council is the planning authority. Re-covering a flat roof like for like does not normally need planning permission. The South Norwood conservation area mainly controls what is seen from the street, such as the slate on front slopes, so a rear extension roof replaced in the same way is rarely an issue. If you plan to change the height, the material or anything visible from the road inside the conservation area, check with the council first. Building regulations can apply if more than 25% of a roof is being renewed, mainly because insulation has to be brought up to standard.",
+        "Croydon Council is the planning authority. Re-covering a flat roof like for like does not normally need planning permission. The South Norwood conservation area mainly controls what is seen from the street, such as the slate on front slopes, so a rear extension roof replaced in the same way is rarely an issue. If you plan to change the height, the material or anything visible from the road inside the conservation area, check with the council first. Building regulations can apply if more than 50% of a roof is being renewed, mainly because insulation has to be brought up to standard.",
     },
     {
       question: "Why does my South Norwood extension roof keep leaking at the wall it shares with next door?",

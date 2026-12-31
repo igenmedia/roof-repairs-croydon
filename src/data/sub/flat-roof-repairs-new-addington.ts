@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Do I need planning permission to re-cover a flat roof in New Addington?",
       answer:
-        "Planning here is the London Borough of Croydon. Re-covering a flat roof like for like does not normally need permission. Building regulations may apply if more than 25% of the roof is being renewed, mainly so insulation is brought up to standard. The more important question on much of the estate is ownership. On a maisonette, a linked block or a leasehold flat, the roof may belong to the council or a freeholder, so check your title or lease before arranging any work.",
+        "Planning here is the London Borough of Croydon. Re-covering a flat roof like for like does not normally need permission. Building regulations may apply if more than 50% of the roof is being renewed, mainly so insulation is brought up to standard. The more important question on much of the estate is ownership. On a maisonette, a linked block or a leasehold flat, the roof may belong to the council or a freeholder, so check your title or lease before arranging any work.",
     },
     {
       question: "Why do flat roofs in New Addington seem to fail sooner?",

@@ -168,7 +168,7 @@ const page: SubPageData = {
     {
       question: "Do I need planning permission to replace a flat roof in Kenley?",
       answer:
-        "Normally no. Kenley is in the London Borough of Croydon, and re-covering a flat roof like for like does not need an application. The Article 4 directions on Kenley Aerodrome, Kenley Lane and Hawkhirst Road remove rights over gates, fences, walls and accesses, not roofs. Inside the aerodrome conservation area, a change that alters how a roof looks is worth raising with Croydon Council first. If more than a quarter of the roof is renewed, building regulations may require insulation upgrades.",
+        "Normally no. Kenley is in the London Borough of Croydon, and re-covering a flat roof like for like does not need an application. The Article 4 directions on Kenley Aerodrome, Kenley Lane and Hawkhirst Road remove rights over gates, fences, walls and accesses, not roofs. Inside the aerodrome conservation area, a change that alters how a roof looks is worth raising with Croydon Council first. If more than half the roof is renewed, building regulations may require insulation upgrades.",
     },
     {
       question: "Why does frost damage flat roofs in Kenley so much?",

@@ -926,6 +926,11 @@ export const services: ServiceData[] = [
       "Guttering is the cheapest part of your roof and it causes a disproportionate share of the damage. Water that should be going into a gully ends up going down the wall instead, and it does it quietly for months. By the time anybody notices, the problem is not the gutter any more - it is the render, the pointing and the inside of the wall.",
     insight:
       "Plenty of the damp problems we get called to are nothing to do with the roof. They are gutters, and the bill lands nowhere near where the homeowner had braced for it.",
+    relatedGuide: {
+      lead: "Pricing up a new run?",
+      href: "/blog/gutter-replacement-cost-croydon",
+      text: "See gutter replacement costs in Croydon per metre and by house type, and when a repair is enough",
+    },
     symptoms: [
       {
         sign: "A vertical green or black stripe down the wall",
